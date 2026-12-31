@@ -1,0 +1,16 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# 本地测试素材与导出图片（不要把用户图片提交进仓库）
+test-images/
+*.local.*
+.env
+.env.*
+
+# 依赖与构建产物（本项目零依赖，仅作预防）
+node_modules/
+dist/
