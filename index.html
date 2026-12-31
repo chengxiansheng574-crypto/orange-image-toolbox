@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>橙子工具箱 - 图片压缩、裁剪、格式转换（不上传）</title>
+  <meta name="description" content="橙子工具箱：纯前端中文小工具集合，第一个工具是图片工具，支持支持图片压缩、JPG/PNG/WebP 格式转换、小红书3:4与抖音9:16尺寸适配、文字水印。图片仅在本机浏览器处理，不上传服务器，免费使用。">
+  <meta name="keywords" content="图片压缩,图片裁剪,格式转换,WebP转换,小红书图片尺寸,抖音封面尺寸,图片加水印,在线图片工具,不上传">
+  <meta name="author" content="chengxiansheng574-crypto">
+  <meta name="robots" content="index,follow">
+  <!-- Open Graph / 分享 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="橙子工具箱 - 图片压缩 · 裁剪 · 格式转换">
+  <meta property="og:description" content="小红书 3:4、抖音 9:16 一键适配，压缩、转格式、加水印。图片不上传，只在你的浏览器里处理。">
+  <meta property="og:site_name" content="橙子工具箱">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="橙子工具箱 - 图片压缩 · 裁剪 · 格式转换">
+  <meta name="twitter:description" content="小红书 3:4、抖音 9:16 一键适配，压缩、转格式、加水印。图片不上传，只在你的浏览器里处理。">
+  <meta name="theme-color" content="#ea580c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='58' r='38' fill='%23f97316'/%3E%3Cpath d='M50 22c2-10 12-16 22-14-2 10-12 16-22 14z' fill='%2316a34a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="橙子工具箱首页" data-i18n-aria="brandAria">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="34" height="34"><circle cx="50" cy="58" r="38" fill="#f97316"/><path d="M50 22c2-10 12-16 22-14-2 10-12 16-22 14z" fill="#16a34a"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>橙子工具箱</strong>
+          <small data-i18n="brandSub">Orange Toolbox · 图片工具</small>
+        </span>
+      </a>
+      <nav class="header-actions" aria-label="站点操作">
+        <label class="lang-switch">
+          <span class="sr-only" data-i18n="langLabel">语言</span>
+          <select id="langSelect" aria-label="语言 / Language">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+        <a id="sponsorBtn" data-i18n="sponsor" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer" hidden>☕ 支持作者</a>
+        <a id="proBtn" data-i18n="pro" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" hidden>升级 Pro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="main-tabs" aria-label="工具箱导航">
+      <div class="tabs" role="tablist" aria-label="选择页面">
+        <button type="button" class="tab is-active" id="tabImage" data-i18n="tabImage" role="tab" aria-selected="true" aria-controls="viewImage" data-view="image">🖼️ 图片工具</button>
+        <button type="button" class="tab" id="tabRoadmap" data-i18n="tabRoadmap" role="tab" aria-selected="false" aria-controls="viewRoadmap" data-view="roadmap">🧭 工具箱规划</button>
+        <button type="button" class="tab" id="tabOwner" data-i18n="tabOwner" role="tab" aria-selected="false" aria-controls="viewOwner" data-view="owner" hidden>🍊 站长中心</button>
+      </div>
+    </nav>
+
+    <div id="viewImage" class="view" role="tabpanel" aria-labelledby="tabImage">
+    <section class="hero">
+      <h1 data-i18n="heroTitle">你想做什么？</h1>
+      <p class="hero-sub" data-i18n-html="heroSub">这是橙子工具箱的第一个工具——图片工具。先点下面最接近你需求的卡片，尺寸和清晰度我帮你选好，你只要选图片、点处理、下载。<strong>图片不会上传</strong>，全部在你自己的浏览器里处理。</p>
+      <ul class="hero-points">
+        <li data-i18n="pointPrivate">🔒 不上传服务器</li>
+        <li data-i18n="pointMobile">📱 手机也能用</li>
+        <li data-i18n="pointFree">🆓 免费、无需注册</li>
+      </ul>
+    </section>
+
+
+    <section class="panel scenario-panel" aria-labelledby="scenarioTitle">
+      <h2 id="scenarioTitle" data-i18n="scenarioTitle">先选一个用途（不用懂参数）</h2>
+      <div class="scenario-grid" id="scenarioGrid">
+        <button type="button" class="scenario" data-scenario="xiaohongshu" aria-pressed="false">
+          <span class="scenario-icon" aria-hidden="true">📕</span><strong data-i18n="scXhsT">发小红书</strong><span data-i18n="scXhsD">自动裁成 3:4 竖图，封面不缺边</span>
+        </button>
+        <button type="button" class="scenario" data-scenario="douyin" aria-pressed="false">
+          <span class="scenario-icon" aria-hidden="true">🎵</span><strong data-i18n="scDouyinT">发抖音</strong><span data-i18n="scDouyinD">自动裁成 9:16 竖屏，适合封面</span>
+        </button>
+        <button type="button" class="scenario" data-scenario="compress" aria-pressed="false">
+          <span class="scenario-icon" aria-hidden="true">🗜️</span><strong data-i18n="scCompressT">图片太大，压缩一下</strong><span data-i18n="scCompressD">尺寸不变，把文件变小方便上传</span>
+        </button>
+        <button type="button" class="scenario" data-scenario="avatar" aria-pressed="false">
+          <span class="scenario-icon" aria-hidden="true">🙂</span><strong data-i18n="scAvatarT">换头像</strong><span data-i18n="scAvatarD">自动裁成正方形 1:1</span>
+        </button>
+        <button type="button" class="scenario" data-scenario="watermark" aria-pressed="false">
+          <span class="scenario-icon" aria-hidden="true">🛡️</span><strong data-i18n="scWatermarkT">加水印防搬运</strong><span data-i18n="scWatermarkD">给图片加上你的账号名</span>
+        </button>
+        <button type="button" class="scenario" data-scenario="custom" aria-pressed="false">
+          <span class="scenario-icon" aria-hidden="true">🎛️</span><strong data-i18n="scCustomT">自己调整</strong><span data-i18n="scCustomD">我懂一点，想自己选尺寸和格式</span>
+        </button>
+      </div>
+      <p id="scenarioHint" data-i18n="scenarioDefault" class="scenario-hint" aria-live="polite">还没选也没关系：直接在下面添加图片，用默认设置也能处理。</p>
+      <ol class="steps-indicator" aria-label="处理步骤">
+        <li id="stepDot1" data-i18n-html="step1Dot" class="is-current"><span>1</span>选图片</li>
+        <li id="stepDot2" data-i18n-html="step2Dot"><span>2</span>选用途 / 调整</li>
+        <li id="stepDot3" data-i18n-html="step3Dot"><span>3</span>处理并下载</li>
+      </ol>
+    </section>
+
+    <section class="panel" id="addPanel" aria-labelledby="step1Title">
+      <h2 id="step1Title" data-i18n-html="step1Title"><span class="step">1</span> 添加图片</h2>
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="点击选择图片，或把图片拖到这里" data-i18n-aria="dropAria">
+        <p class="drop-icon" aria-hidden="true">🖼️</p>
+        <p class="drop-main" data-i18n-html="dropMain">把图片拖到这里，或 <span class="drop-link">点击选择</span></p>
+        <p class="drop-hint" data-i18n="dropHint">支持多张 · JPG / PNG / WebP / GIF 等浏览器可打开的图片 · 单张建议不超过 30 MB</p>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      </div>
+      <p id="fileSummary" class="muted" aria-live="polite">还没有添加图片。</p>
+      <button type="button" id="revealSettingsBtn" data-i18n="revealSettings" class="btn btn-ghost btn-small">想先看看设置（可选）</button>
+    </section>
+
+    <section class="panel" id="settingsPanel" aria-labelledby="step2Title" hidden>
+      <h2 id="step2Title" data-i18n-html="step2Title"><span class="step">2</span> 选用途 / 调整（已帮你选好，可改）</h2>
+
+      <fieldset class="field">
+        <legend data-i18n="presetLegend">尺寸适配（居中裁剪填满，不拉伸变形）</legend>
+        <div class="preset-grid" id="presetGrid" role="radiogroup" aria-label="尺寸预设">
+          <button type="button" class="preset is-active" data-preset="original" role="radio" aria-checked="true">
+            <strong data-i18n="presetOriginalT">原图尺寸</strong><span data-i18n="presetOriginalD">只压缩 / 转格式</span>
+          </button>
+          <button type="button" class="preset" data-preset="xiaohongshu" data-w="1242" data-h="1656" role="radio" aria-checked="false">
+            <strong data-i18n="presetXhsT">小红书 3:4</strong><span>1242 × 1656</span>
+          </button>
+          <button type="button" class="preset" data-preset="douyin" data-w="1080" data-h="1920" role="radio" aria-checked="false">
+            <strong data-i18n="presetDouyinT">抖音 / 竖屏 9:16</strong><span>1080 × 1920</span>
+          </button>
+          <button type="button" class="preset" data-preset="landscape" data-w="1920" data-h="1080" role="radio" aria-checked="false">
+            <strong data-i18n="presetLandscapeT">横屏 16:9</strong><span>1920 × 1080</span>
+          </button>
+          <button type="button" class="preset" data-preset="avatar" data-w="800" data-h="800" role="radio" aria-checked="false">
+            <strong data-i18n="presetAvatarT">头像 1:1</strong><span>800 × 800</span>
+          </button>
+          <button type="button" class="preset" data-preset="custom" role="radio" aria-checked="false">
+            <strong data-i18n="presetCustomT">自定义</strong><span data-i18n="presetCustomD">自己填宽高</span>
+          </button>
+        </div>
+        <div id="customSize" class="custom-size" hidden>
+          <label><span data-i18n="customW">宽度（像素）</span>
+            <input id="customW" type="number" min="1" max="10000" step="1" value="1080" inputmode="numeric">
+          </label>
+          <span class="times" aria-hidden="true">×</span>
+          <label><span data-i18n="customH">高度（像素）</span>
+            <input id="customH" type="number" min="1" max="10000" step="1" value="1080" inputmode="numeric">
+          </label>
+        </div>
+        <p class="hint" data-i18n="presetHint">提示：选了固定尺寸时，图片会按比例居中裁剪后填满画布；重要内容请尽量放在画面中央。</p>
+      </fieldset>
+
+      <details id="advancedOptions" class="advanced-options">
+        <summary data-i18n="advancedSummary">高级选项：格式、清晰度、水印（一般不用改）</summary>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="formatSelect" data-i18n="formatLabel">输出格式（选哪种？看说明）</label>
+          <select id="formatSelect">
+            <option data-i18n="formatJpg" value="image/jpeg" selected>JPG —— 适合照片，文件小（推荐）</option>
+            <option data-i18n="formatPng" value="image/png">PNG —— 适合截图、文字图、透明背景图</option>
+            <option data-i18n="formatWebp" value="image/webp">WebP —— 体积最小，有些软件打不开</option>
+          </select>
+          <p id="formatHint" class="hint" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="qualityRange"><span data-i18n="qualityLabel">清晰度</span> <output id="qualityOut" for="qualityRange">82%</output></label>
+          <input id="qualityRange" type="range" min="10" max="100" step="1" value="82" aria-describedby="qualityDesc">
+          <div class="quality-tiers" role="group" aria-label="清晰度档位">
+            <button type="button" class="tier" data-quality="92" aria-pressed="false" data-i18n="tierClear">清晰优先</button>
+            <button type="button" class="tier is-active" data-quality="82" aria-pressed="true" data-i18n="tierBalanced">均衡（推荐）</button>
+            <button type="button" class="tier" data-quality="60" aria-pressed="false" data-i18n="tierSmall">体积最小</button>
+          </div>
+          <p id="qualityDesc" class="hint" aria-live="polite">均衡：画质和文件大小都兼顾，大多数情况选这个。</p>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend data-i18n="watermarkLegend">文字水印（可选，留空则不加）</legend>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="watermarkText" data-i18n="watermarkLabel">水印文字</label>
+            <input id="watermarkText" data-i18n-placeholder="watermarkPlaceholder" type="text" maxlength="60" placeholder="例如：@你的账号名" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="watermarkPos" data-i18n="watermarkPosLabel">水印位置</label>
+            <select id="watermarkPos">
+              <option data-i18n="posBR" value="bottom-right" selected>右下角</option>
+              <option data-i18n="posBL" value="bottom-left">左下角</option>
+              <option data-i18n="posTR" value="top-right">右上角</option>
+              <option data-i18n="posTL" value="top-left">左上角</option>
+              <option data-i18n="posCenter" value="center">正中间</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="watermarkOpacity"><span data-i18n="opacityLabel">水印透明度</span> <output id="opacityOut" for="watermarkOpacity">70%</output></label>
+            <input id="watermarkOpacity" type="range" min="10" max="100" step="5" value="70">
+          </div>
+        </div>
+      </fieldset>
+      </details>
+    </section>
+
+    <section class="panel" id="processPanel" aria-labelledby="step3Title" hidden>
+      <div class="panel-head">
+        <h2 id="step3Title" data-i18n-html="step3Title"><span class="step">3</span> 处理并下载</h2>
+        <div class="batch-actions">
+          <button id="processAllBtn" class="btn btn-primary btn-main" type="button" disabled>▶ 开始处理</button>
+          <button id="downloadAllBtn" class="btn btn-outline btn-main" type="button" disabled>⬇ 下载全部</button>
+          <button id="clearBtn" data-i18n="rebatch" class="btn btn-ghost" type="button" disabled>再来一批（清空重选）</button>
+        </div>
+      </div>
+      <p id="statusMsg" class="status" aria-live="polite"></p>
+      <p id="undoBar" class="undo-bar" hidden><span data-i18n="undoText">已移除一张图片。</span><button type="button" id="undoRemoveBtn" data-i18n="undoBtn" class="btn btn-outline btn-small">恢复这张</button></p>
+      <div id="emptyState" class="empty-state">
+        <p data-i18n="emptyState">👆 还没有图片。先回到第 1 步，点一下选几张图片，这里就会显示处理前后的大小对比。</p>
+      </div>
+      <ul id="fileList" class="file-list"></ul>
+      <p id="successSupport" class="success-support" hidden>
+        <span data-i18n="successSupportText">🎉 处理好了！这个工具免费且不上传图片。如果帮到了你，欢迎请作者喝杯奶茶，支持工具箱继续做下去。</span>
+        <a id="successSponsorLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="successSupportLink">☕ 支持作者</a>
+      </p>
+      <p class="hint" data-i18n="downloadHint">说明：「下载全部」会逐张触发浏览器下载；如果浏览器拦截多文件下载，请允许本站下载多个文件，或逐张点击下载。</p>
+    </section>
+
+
+    <section class="panel pricing" aria-labelledby="pricingTitle">
+      <h2 id="pricingTitle" data-i18n="pricingTitle">免费版 vs Pro 版</h2>
+      <p class="muted" data-i18n="pricingSub">核心功能免费全开，先用得顺手；Pro 是给高频用户的便利升级，正在路上。</p>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3 data-i18n="freeTitle">免费版</h3>
+          <p class="price" data-i18n="freePrice">¥0 · 永久免费</p>
+          <ul>
+            <li data-i18n="free1">✅ 图片压缩、裁剪适配（小红书/抖音/头像）</li>
+            <li data-i18n="free2">✅ JPG / PNG / WebP 格式转换</li>
+            <li data-i18n="free3">✅ 文字水印</li>
+            <li data-i18n="free4">✅ 批量处理、逐张下载</li>
+            <li data-i18n="free5">✅ 不上传、无需注册、五种语言</li>
+          </ul>
+        </article>
+        <article class="price-card is-pro">
+          <h3 data-i18n="proTitle">Pro 版</h3>
+          <p class="price" data-i18n="proPrice">测试价 ¥9.9/月 · ¥69/年</p>
+          <ul>
+            <li data-i18n="pro1">⭐ ZIP 打包下载（即将推出）</li>
+            <li data-i18n="pro2">⭐ 更多平台模板（即将推出）</li>
+            <li data-i18n="pro3">⭐ Logo / 图片水印（即将推出）</li>
+            <li data-i18n="pro4">⭐ 目标大小压缩，如压到 200KB 内（即将推出）</li>
+            <li data-i18n="pro5">⭐ 常用预设保存（即将推出）</li>
+          </ul>
+          <a id="pricingProBtn" class="btn btn-outline btn-main pricing-pro-btn" href="#" aria-disabled="true">Pro 即将推出，敬请期待</a>
+          <p class="hint" data-i18n="pricingNote">Pro 还在开发验证中，现在点不会收费。想第一时间用上，可先支持作者或在 GitHub 留言告诉我们你最想要哪个功能。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle" data-i18n="faqTitle">常见问题</h2>
+      <details>
+        <summary data-i18n="faq1Q">我的图片会被上传吗？</summary>
+        <p data-i18n="faq1A">不会。本工具是纯前端网页，图片只在你自己的浏览器内存中处理，关掉页面即消失。断网后已打开的页面也能继续处理。</p>
+      </details>
+      <details>
+        <summary data-i18n="faq2Q">小红书、抖音图片应该选什么尺寸？</summary>
+        <p data-i18n="faq2A">小红书图文常用 3:4 竖图（1242×1656）；抖音封面/竖屏常用 9:16（1080×1920）；横屏视频封面常用 16:9（1920×1080）；头像常用 1:1（800×800）。平台规则可能调整，请以平台最新提示为准。</p>
+      </details>
+      <details>
+        <summary data-i18n="faq3Q">为什么处理后文件反而变大了？</summary>
+        <p data-i18n="faq3A">常见原因：原图已经压缩得很好、把 JPG 转成了 PNG、或把小图放大到了大尺寸。遇到这种情况，降低压缩质量或改用 JPG/WebP 再试。</p>
+      </details>
+      <details>
+        <summary data-i18n="faq4Q">为什么选了 WebP 却提示不支持？</summary>
+        <p data-i18n="faq4A">少数旧版浏览器不支持导出 WebP。工具会提示并自动改用 JPG 导出，换用新版 Chrome / Edge / Safari 通常即可。</p>
+      </details>
+    </section>
+
+    </div><!-- /viewImage -->
+
+    <section id="viewRoadmap" class="view" role="tabpanel" aria-labelledby="tabRoadmap" hidden>
+      <div class="hero">
+        <h1 data-i18n="roadmapTitle">工具箱规划</h1>
+        <p class="hero-sub" data-i18n="roadmapSub">橙子工具箱专找大家用电脑时的小痛点，一个一个做成灵活的小工具。已能用的标「已上线」，优先做的标「下一批」，其余标「规划中」；先验证痛点再开发，不拿假按钮糊弄人。</p>
+      </div>
+      <div class="roadmap-grid">
+        <article class="tool-card is-live">
+          <p class="tool-icon" aria-hidden="true">🖼️</p>
+          <h2 data-i18n-html="toolImageT">图片工具 <span class="badge badge-live">已上线</span></h2>
+          <p data-i18n="toolImageD">压缩、裁剪适配小红书 3:4 / 抖音 9:16、JPG/PNG/WebP 转换、文字水印、批量处理。图片不上传。</p>
+          <button type="button" class="btn btn-outline btn-small" data-goto-view="image" data-i18n="toolImageBtn">去使用图片工具</button>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">📄</p>
+          <h2 data-i18n-html="toolPdfT">图片转 PDF / PDF 合并拆分 <span class="badge badge-next">下一批</span></h2>
+          <p data-i18n="toolPdfD">报名、报销、交作业要把照片和文件拼成一个 PDF，现有网站要上传还收费。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">🔳</p>
+          <h2 data-i18n-html="toolQrT">二维码生成与识别 <span class="badge badge-next">下一批</span></h2>
+          <p data-i18n="toolQrD">做海报、加好友、美化收款码时，找不到顺手的工具。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">✍️</p>
+          <h2 data-i18n-html="toolTextT">文字小工具 <span class="badge badge-next">下一批</span></h2>
+          <p data-i18n="toolTextD">名单去重、字数统计、简繁转换、大小写和格式清理，天天都会遇到。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">🧾</p>
+          <h2 data-i18n-html="toolMoneyT">金额大写 + 发票税额计算 <span class="badge badge-next">下一批</span></h2>
+          <p data-i18n="toolMoneyD">写合同、报销时，金额大写总容易写错。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">🪪</p>
+          <h2 data-i18n-html="toolIdT">证件照尺寸与底色 <span class="badge">规划中</span></h2>
+          <p data-i18n="toolIdD">报名考试时照片尺寸或底色不对，总是被退回。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">📊</p>
+          <h2 data-i18n-html="toolCsvT">表格 CSV 去重合并 <span class="badge">规划中</span></h2>
+          <p data-i18n="toolCsvD">运营和电商整理名单、订单时，重复数据删不干净。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">🏷️</p>
+          <h2 data-i18n-html="toolRenameT">批量文件改名 <span class="badge">规划中</span></h2>
+          <p data-i18n="toolRenameD">照片和素材命名混乱，找起来费劲（受浏览器下载方式限制，会如实说明）。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">🔐</p>
+          <h2 data-i18n-html="toolPasswordT">强密码生成 + 强度检查 <span class="badge">规划中</span></h2>
+          <p data-i18n="toolPasswordD">注册账号总想不出安全密码；本地生成、不上传才放心。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">🌏</p>
+          <h2 data-i18n-html="toolConvertT">单位 / 时区 / 时间戳换算 <span class="badge">规划中</span></h2>
+          <p data-i18n="toolConvertD">跨国沟通和开发时，换算总要到处查。</p>
+        </article>
+        <article class="tool-card">
+          <p class="tool-icon" aria-hidden="true">🖼️</p>
+          <h2 data-i18n-html="toolStitchT">截图美化 / 长图拼接 <span class="badge">规划中</span></h2>
+          <p data-i18n="toolStitchD">发教程、拼聊天记录分享时，一张张发太麻烦。</p>
+        </article>
+      </div>
+      <p class="hint roadmap-note" data-i18n="roadmapNote">想先用上哪个工具？发布后可以在 GitHub 仓库的 Issues 里留言，需求多、呼声高的先做。</p>
+    </section>
+
+    <section id="viewOwner" class="view" role="tabpanel" aria-labelledby="tabOwner" hidden>
+      <div class="hero owner-hero">
+        <h1>🍊 站长中心</h1>
+        <p class="hero-sub">橙先生之后要做的事全在这里：发布、收款、配置链接、推广、Pro 路线和 4 周计划，逐项勾选即可。勾选和链接只保存在这台设备的浏览器里，不会上传；普通访客看不到这个页面（网址带 <code>?owner=1</code> 或 <code>#owner</code> 才会出现）。站长中心是橙先生本人用的，保持简体中文，不随语言切换。</p>
+      </div>
+
+      <section class="panel owner-next-panel" aria-labelledby="ownerNextTitle">
+        <h2 id="ownerNextTitle">👉 下一步先做这个</h2>
+        <p id="ownerNextText" class="owner-next-text">正在读取清单…</p>
+        <button type="button" id="ownerNextBtn" class="btn btn-primary btn-main">去处理这一项</button>
+        <p class="hint">不用一次做完所有事。清单按先后顺序排，做完一项勾一项，下一步会自动出现在这里。</p>
+      </section>
+
+      <section class="panel owner-progress-panel" aria-labelledby="ownerProgressTitle">
+        <div class="panel-head">
+          <h2 id="ownerProgressTitle">总进度</h2>
+          <div class="batch-actions">
+            <button id="ownerCopyBtn" class="btn btn-outline" type="button">📋 复制导出清单</button>
+            <button id="ownerResetBtn" class="btn btn-ghost" type="button">重置勾选</button>
+          </div>
+        </div>
+        <p class="owner-progress-text"><strong id="ownerProgressPct">0%</strong> <span id="ownerProgressCount" class="muted">已完成 0 / 0 项</span></p>
+        <div class="progress-track" role="progressbar" id="ownerProgressBar" aria-label="清单完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="ownerProgressFill"></div>
+        </div>
+        <p id="ownerStatus" class="status" aria-live="polite"></p>
+      </section>
+
+      <div id="ownerChecklist"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n-html="footerMain"><strong>橙子工具箱</strong> · 图片仅在本机浏览器处理，不上传服务器，不收集你的图片。</p>
+      <p class="muted" data-i18n="footerSub">免费使用。处理结果请自行检查后再发布；平台尺寸规则以各平台最新说明为准。</p>
+      <p id="footerSupport" class="footer-support" hidden>
+        <span data-i18n="footerBefore">如果这个工具帮到了你，欢迎</span> <a id="footerSponsorLink" data-i18n="footerSponsor" href="#" target="_blank" rel="noopener noreferrer">支持作者</a><span id="footerProWrap" hidden> <span data-i18n="footerOr">或</span> <a id="footerProLink" data-i18n="footerPro" href="#" target="_blank" rel="noopener noreferrer">了解 Pro 版</a></span>。
+      </p>
+    </div>
+  </footer>
+
+  <div id="mobileActionBar" class="mobile-action-bar" hidden>
+    <button type="button" id="mobileProcessBtn" class="btn btn-primary btn-main">▶ 开始处理</button>
+    <button type="button" id="mobileDownloadBtn" class="btn btn-outline btn-main" disabled>⬇ 下载全部</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
