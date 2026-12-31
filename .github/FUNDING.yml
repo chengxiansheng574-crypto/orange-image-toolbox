@@ -1,0 +1,5 @@
+# GitHub 仓库页 Sponsor 按钮配置
+# 说明：GitHub Sponsors 收款不支持中国大陆地区，橙子工具箱用爱发电收款。
+# 开通爱发电后，把下面 custom 的注释去掉并填入你的爱发电主页链接，
+# GitHub 仓库页就会出现 Sponsor 按钮，点进去是你的爱发电页面。
+custom: ["https://afdian.com/a/orangetoolbox"]
