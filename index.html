@@ -107,9 +107,11 @@
         <p class="drop-icon" aria-hidden="true">🖼️</p>
         <p class="drop-main" data-i18n-html="dropMain">把图片拖到这里，或 <span class="drop-link">点击选择</span></p>
         <p class="drop-hint" data-i18n="dropHint">支持多张 · JPG / PNG / WebP / GIF 等浏览器可打开的图片 · 单张建议不超过 30 MB</p>
+        <p class="drop-hint" data-i18n="pasteHint">也可以直接粘贴：截图后按 Ctrl+V（Mac 按 ⌘V）就能添加；手机上长按输入框选「粘贴」也可以试试。</p>
         <input id="fileInput" type="file" accept="image/*" multiple hidden>
       </div>
       <p id="fileSummary" class="muted" aria-live="polite">还没有添加图片。</p>
+      <p class="hint exif-note" data-i18n="exifNote">🔒 隐私：处理时会重新绘制图片，照片里的拍摄地点、设备等 EXIF 信息不会带到新图里。</p>
       <button type="button" id="revealSettingsBtn" data-i18n="revealSettings" class="btn btn-ghost btn-small">想先看看设置（可选）</button>
     </section>
 
@@ -148,6 +150,50 @@
           </label>
         </div>
         <p class="hint" data-i18n="presetHint">提示：选了固定尺寸时，图片会按比例居中裁剪后填满画布；重要内容请尽量放在画面中央。</p>
+      </fieldset>
+
+      <fieldset class="field" id="fitFieldset" hidden>
+        <legend data-i18n="fitLegend">放不下时怎么办？（适配方式）</legend>
+        <div class="fit-grid" id="fitGrid" role="radiogroup" aria-label="适配方式">
+          <button type="button" class="fit-mode is-active" data-fit="crop" role="radio" aria-checked="true">
+            <strong data-i18n="fitCropT">裁剪填满</strong><span data-i18n="fitCropD">画面铺满，边缘可能被裁掉</span>
+          </button>
+          <button type="button" class="fit-mode" data-fit="pad" role="radio" aria-checked="false">
+            <strong data-i18n="fitPadT">留白填充</strong><span data-i18n="fitPadD">整张图保留，空处填纯色</span>
+          </button>
+          <button type="button" class="fit-mode" data-fit="blur" role="radio" aria-checked="false">
+            <strong data-i18n="fitBlurT">模糊背景</strong><span data-i18n="fitBlurD">整张图保留，空处用模糊的原图填</span>
+          </button>
+        </div>
+        <div id="bgColorRow" class="bg-color-row" hidden>
+          <label for="bgColor" data-i18n="bgColorLabel">留白颜色</label>
+          <input id="bgColor" type="color" value="#ffffff">
+        </div>
+        <p class="hint" data-i18n="fitHint">怕裁掉人头和文字就选「留白填充」或「模糊背景」；想要画面铺满选「裁剪填满」。</p>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend data-i18n="transformLegend">方向不对？旋转 / 翻转</legend>
+        <div class="transform-row">
+          <button type="button" id="rotateAllBtn" class="btn btn-outline" data-i18n="rotateAll">↻ 全部旋转 90°</button>
+          <button type="button" id="flipAllBtn" class="btn btn-outline" data-i18n="flipAll">⇋ 全部水平翻转</button>
+        </div>
+        <p class="hint" data-i18n="transformHint">也可以在下面每张图片旁单独旋转/翻转，处理时生效；改完记得重新点「开始处理」。</p>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend data-i18n="targetLegend">压到指定大小（报名、传附件常用）</legend>
+        <label for="targetKB" data-i18n="targetLabel">目标大小（KB，填 0 或留空 = 不限制）</label>
+        <input id="targetKB" type="number" min="0" max="30720" step="1" inputmode="numeric" data-i18n-placeholder="targetPlaceholder" placeholder="例如 200">
+        <div class="target-chips" role="group" aria-label="常用目标大小">
+          <button type="button" class="tier target-chip" data-target-kb="0" data-i18n="targetOff">不限制</button>
+          <button type="button" class="tier target-chip" data-target-kb="20">20 KB</button>
+          <button type="button" class="tier target-chip" data-target-kb="100">100 KB</button>
+          <button type="button" class="tier target-chip" data-target-kb="200">200 KB</button>
+          <button type="button" class="tier target-chip" data-target-kb="500">500 KB</button>
+        </div>
+        <p class="hint" data-i18n="targetHint">填了目标后，单张处理会自动调整清晰度，尽量压到目标以内；实在压不到会如实告诉你最小能到多少。建议配合 JPG 使用。</p>
+        <p class="hint" data-i18n="targetProNote">多张一起按目标大小批量处理是 Pro 规划功能（即将推出）；现在逐张点「处理这张」同样能用，免费。</p>
       </fieldset>
 
       <details id="advancedOptions" class="advanced-options">
@@ -237,6 +283,7 @@
             <li data-i18n="free3">✅ 文字水印</li>
             <li data-i18n="free4">✅ 批量处理、逐张下载</li>
             <li data-i18n="free5">✅ 不上传、无需注册、五种语言</li>
+            <li data-i18n="free6">✅ 粘贴添加、旋转翻转、留白/模糊填充、单张压到指定 KB、处理前后对比</li>
           </ul>
         </article>
         <article class="price-card is-pro">
@@ -268,6 +315,10 @@
       <details>
         <summary data-i18n="faq3Q">为什么处理后文件反而变大了？</summary>
         <p data-i18n="faq3A">常见原因：原图已经压缩得很好、把 JPG 转成了 PNG、或把小图放大到了大尺寸。遇到这种情况，降低压缩质量或改用 JPG/WebP 再试。</p>
+      </details>
+      <details>
+        <summary data-i18n="faq5Q">报名要求照片 200KB 以内，怎么办？</summary>
+        <p data-i18n="faq5A">在第 2 步「压到指定大小」填 200，格式选 JPG，点「处理这张」，工具会自动调整清晰度压到 200KB 以内；如果原图太大压不到，会告诉你最小能压到多少，这时可以再选一个小一点的尺寸重试。</p>
       </details>
       <details>
         <summary data-i18n="faq4Q">为什么选了 WebP 却提示不支持？</summary>

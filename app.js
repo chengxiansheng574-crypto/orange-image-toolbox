@@ -54,7 +54,14 @@
     footerSupport: document.getElementById("footerSupport"),
     footerSponsorLink: document.getElementById("footerSponsorLink"),
     footerProWrap: document.getElementById("footerProWrap"),
-    footerProLink: document.getElementById("footerProLink")
+    footerProLink: document.getElementById("footerProLink"),
+    fitFieldset: document.getElementById("fitFieldset"),
+    fitGrid: document.getElementById("fitGrid"),
+    bgColorRow: document.getElementById("bgColorRow"),
+    bgColor: document.getElementById("bgColor"),
+    rotateAllBtn: document.getElementById("rotateAllBtn"),
+    flipAllBtn: document.getElementById("flipAllBtn"),
+    targetKB: document.getElementById("targetKB")
   };
 
   /*I18N_START*/
@@ -118,7 +125,7 @@
     footerMain:"<strong>橙子工具箱</strong> · 图片仅在本机浏览器处理，不上传服务器，不收集你的图片。",
     footerSub:"免费使用。处理结果请自行检查后再发布；平台尺寸规则以各平台最新说明为准。",
     footerBefore:"如果这个工具帮到了你，欢迎", footerSponsor:"支持作者", footerOr:"或", footerPro:"了解 Pro 版",
-    successSupportText:"🎉 处理好了！这个工具免费且不上传图片。如果帮到了你，欢迎请作者喝杯奶茶，支持工具箱继续做下去。", successSupportLink:"☕ 支持作者", pricingTitle:"免费版 vs Pro 版", pricingSub:"核心功能免费全开，先用得顺手；Pro 是给高频用户的便利升级，正在路上。", freeTitle:"免费版", freePrice:"¥0 · 永久免费", free1:"✅ 图片压缩、裁剪适配（小红书/抖音/头像）", free2:"✅ JPG / PNG / WebP 格式转换", free3:"✅ 文字水印", free4:"✅ 批量处理、逐张下载", free5:"✅ 不上传、无需注册、五种语言", proTitle:"Pro 版", proPrice:"测试价 ¥9.9/月 · ¥69/年", pro1:"⭐ ZIP 打包下载（即将推出）", pro2:"⭐ 更多平台模板（即将推出）", pro3:"⭐ Logo / 图片水印（即将推出）", pro4:"⭐ 目标大小压缩，如压到 200KB 内（即将推出）", pro5:"⭐ 常用预设保存（即将推出）", proComing:"Pro 即将推出，敬请期待", proBtnGo:"开通 Pro（测试价 ¥9.9/月）", pricingNote:"Pro 还在开发验证中，现在点不会收费。想第一时间用上，可先支持作者或在 GitHub 留言告诉我们你最想要哪个功能。",
+    successSupportText:"🎉 处理好了！这个工具免费且不上传图片。如果帮到了你，欢迎请作者喝杯奶茶，支持工具箱继续做下去。", successSupportLink:"☕ 支持作者", pricingTitle:"免费版 vs Pro 版", pricingSub:"核心功能免费全开，先用得顺手；Pro 是给高频用户的便利升级，正在路上。", freeTitle:"免费版", freePrice:"¥0 · 永久免费", free1:"✅ 图片压缩、裁剪适配（小红书/抖音/头像）", free2:"✅ JPG / PNG / WebP 格式转换", free3:"✅ 文字水印", free4:"✅ 批量处理、逐张下载", free5:"✅ 不上传、无需注册、五种语言", proTitle:"Pro 版", proPrice:"测试价 ¥9.9/月 · ¥69/年", pro1:"⭐ ZIP 打包下载（即将推出）", pro2:"⭐ 更多平台模板（即将推出）", pro3:"⭐ Logo / 图片水印（即将推出）", pro4:"⭐ 批量目标大小压缩，多张一起压到指定 KB（即将推出）", pro5:"⭐ 常用预设保存（即将推出）", proComing:"Pro 即将推出，敬请期待", proBtnGo:"开通 Pro（测试价 ¥9.9/月）", pricingNote:"Pro 还在开发验证中，现在点不会收费。想第一时间用上，可先支持作者或在 GitHub 留言告诉我们你最想要哪个功能。",
     statusSkipped:"已跳过：{list}", notImage:"{name}（不是图片）",
     statusAdded:"✅ 已添加 {n} 张图片。下一步：确认下面的用途没选错，然后点大按钮「开始处理」。",
     statusClear:"已清空。下一步：选下一批图片，设置还保留着上次的。",
@@ -137,7 +144,41 @@
     resultCompare:"处理前 {before} → 处理后 {after}（{w} × {h}）· ",
     savePct:"节省 {pct}%", growPct:"反而大了 {pct}%（把清晰度调低一点，或换 JPG 再试）", sameSize:"大小基本不变",
     btnProcessOne:"处理这张", btnReprocess:"重新处理", btnProcessing:"处理中，稍等…", btnDownload:"⬇ 下载", btnRemove:"移除",
-    previewAlt:"{name} 预览"
+    previewAlt:"{name} 预览",
+    pasteHint:"也可以直接粘贴：截图后按 Ctrl+V（Mac 按 ⌘V）就能添加；手机上长按输入框选「粘贴」也可以试试。",
+    exifNote:"🔒 隐私：处理时会重新绘制图片，照片里的拍摄地点、设备等 EXIF 信息不会带到新图里。",
+    fitLegend:"放不下时怎么办？（适配方式）",
+    fitCropT:"裁剪填满",
+    fitCropD:"画面铺满，边缘可能被裁掉",
+    fitPadT:"留白填充",
+    fitPadD:"整张图保留，空处填纯色",
+    fitBlurT:"模糊背景",
+    fitBlurD:"整张图保留，空处用模糊的原图填",
+    bgColorLabel:"留白颜色",
+    fitHint:"怕裁掉人头和文字就选「留白填充」或「模糊背景」；想要画面铺满选「裁剪填满」。",
+    transformLegend:"方向不对？旋转 / 翻转",
+    rotateAll:"↻ 全部旋转 90°",
+    flipAll:"⇋ 全部水平翻转",
+    transformHint:"也可以在下面每张图片旁单独旋转/翻转，处理时生效；改完记得重新点「开始处理」。",
+    btnRotate:"↻ 旋转",
+    btnFlip:"⇋ 翻转",
+    stateRotated:"已旋转 {deg}°",
+    stateFlipped:"已水平翻转",
+    targetLegend:"压到指定大小（报名、传附件常用）",
+    targetLabel:"目标大小（KB，填 0 或留空 = 不限制）",
+    targetPlaceholder:"例如 200",
+    targetOff:"不限制",
+    targetHint:"填了目标后，单张处理会自动调整清晰度，尽量压到目标以内；实在压不到会如实告诉你最小能到多少。建议配合 JPG 使用。",
+    targetProNote:"多张一起按目标大小批量处理是 Pro 规划功能（即将推出）；现在逐张点「处理这张」同样能用，免费。",
+    targetMet:"✅ 已压到 {size}，在目标 {kb} KB 以内。",
+    targetMiss:"⚠️ 最小只能压到 {size}，达不到 {kb} KB。可以选小一点的尺寸、改用 JPG，再处理一次。",
+    targetBatchNote:"ℹ️ 这次是批量处理，目标大小没有生效（批量目标大小是 Pro 规划功能）。逐张点「处理这张」即可免费按目标大小压缩。",
+    compareBefore:"处理前",
+    compareAfter:"处理后",
+    compareHint:"拖动滑杆对比处理前后",
+    free6:"✅ 粘贴添加、旋转翻转、留白/模糊填充、单张压到指定 KB、处理前后对比",
+    faq5Q:"报名要求照片 200KB 以内，怎么办？",
+    faq5A:"在第 2 步「压到指定大小」填 200，格式选 JPG，点「处理这张」，工具会自动调整清晰度压到 200KB 以内；如果原图太大压不到，会告诉你最小能压到多少，这时可以再选一个小一点的尺寸重试。"
   },
   "zh-TW": {
     metaTitle:"橙子工具箱 - 圖片壓縮、裁剪、格式轉換（不上傳）", metaDesc:"橙子工具箱：純前端小工具集合，第一個工具是圖片工具，支援圖片壓縮、JPG/PNG/WebP 格式轉換、小紅書 3:4 與抖音 9:16 尺寸適配、文字浮水印。圖片只在你的瀏覽器處理，不上傳伺服器，免費使用。",
@@ -198,7 +239,7 @@
     footerMain:"<strong>橙子工具箱</strong> · 圖片僅在本機瀏覽器處理，不上傳伺服器，不收集你的圖片。",
     footerSub:"免費使用。處理結果請自行檢查後再發布；平台尺寸規則以各平台最新說明為準。",
     footerBefore:"如果這個工具幫到了你，歡迎", footerSponsor:"支持作者", footerOr:"或", footerPro:"了解 Pro 版",
-    successSupportText:"🎉 處理好了！這個工具免費且不上傳圖片。如果幫到了你，歡迎請作者喝杯奶茶，支持工具箱繼續做下去。", successSupportLink:"☕ 支持作者", pricingTitle:"免費版 vs Pro 版", pricingSub:"核心功能免費全開，先用得順手；Pro 是給高頻用戶的便利升級，正在路上。", freeTitle:"免費版", freePrice:"¥0 · 永久免費", free1:"✅ 圖片壓縮、裁剪適配（小紅書/抖音/頭像）", free2:"✅ JPG / PNG / WebP 格式轉換", free3:"✅ 文字浮水印", free4:"✅ 批次處理、逐張下載", free5:"✅ 不上傳、免註冊、五種語言", proTitle:"Pro 版", proPrice:"測試價 ¥9.9/月 · ¥69/年", pro1:"⭐ ZIP 打包下載（即將推出）", pro2:"⭐ 更多平台模板（即將推出）", pro3:"⭐ Logo / 圖片浮水印（即將推出）", pro4:"⭐ 目標大小壓縮，如壓到 200KB 內（即將推出）", pro5:"⭐ 常用預設保存（即將推出）", proComing:"Pro 即將推出，敬請期待", proBtnGo:"開通 Pro（測試價 ¥9.9/月）", pricingNote:"Pro 還在開發驗證中，現在點不會收費。想第一時間用上，可先支持作者或在 GitHub 留言告訴我們你最想要哪個功能。",
+    successSupportText:"🎉 處理好了！這個工具免費且不上傳圖片。如果幫到了你，歡迎請作者喝杯奶茶，支持工具箱繼續做下去。", successSupportLink:"☕ 支持作者", pricingTitle:"免費版 vs Pro 版", pricingSub:"核心功能免費全開，先用得順手；Pro 是給高頻用戶的便利升級，正在路上。", freeTitle:"免費版", freePrice:"¥0 · 永久免費", free1:"✅ 圖片壓縮、裁剪適配（小紅書/抖音/頭像）", free2:"✅ JPG / PNG / WebP 格式轉換", free3:"✅ 文字浮水印", free4:"✅ 批次處理、逐張下載", free5:"✅ 不上傳、免註冊、五種語言", proTitle:"Pro 版", proPrice:"測試價 ¥9.9/月 · ¥69/年", pro1:"⭐ ZIP 打包下載（即將推出）", pro2:"⭐ 更多平台模板（即將推出）", pro3:"⭐ Logo / 圖片浮水印（即將推出）", pro4:"⭐ 批次目標大小壓縮，多張一起壓到指定 KB（即將推出）", pro5:"⭐ 常用預設保存（即將推出）", proComing:"Pro 即將推出，敬請期待", proBtnGo:"開通 Pro（測試價 ¥9.9/月）", pricingNote:"Pro 還在開發驗證中，現在點不會收費。想第一時間用上，可先支持作者或在 GitHub 留言告訴我們你最想要哪個功能。",
     statusSkipped:"已跳過：{list}", notImage:"{name}（不是圖片）",
     statusAdded:"✅ 已加入 {n} 張圖片。下一步：確認下面的用途沒選錯，然後點大按鈕「開始處理」。",
     statusClear:"已清空。下一步：選下一批圖片，設定還保留著上次的。",
@@ -217,7 +258,41 @@
     resultCompare:"處理前 {before} → 處理後 {after}（{w} × {h}）· ",
     savePct:"節省 {pct}%", growPct:"反而大了 {pct}%（把清晰度調低一點，或換 JPG 再試）", sameSize:"大小基本不變",
     btnProcessOne:"處理這張", btnReprocess:"重新處理", btnProcessing:"處理中，稍等…", btnDownload:"⬇ 下載", btnRemove:"移除",
-    previewAlt:"{name} 預覽"
+    previewAlt:"{name} 預覽",
+    pasteHint:"也可以直接貼上：截圖後按 Ctrl+V（Mac 按 ⌘V）就能加入；手機上長按輸入框選「貼上」也可以試試。",
+    exifNote:"🔒 隱私：處理時會重新繪製圖片，照片裡的拍攝地點、裝置等 EXIF 資訊不會帶到新圖裡。",
+    fitLegend:"放不下時怎麼辦？（適配方式）",
+    fitCropT:"裁剪填滿",
+    fitCropD:"畫面鋪滿，邊緣可能被裁掉",
+    fitPadT:"留白填充",
+    fitPadD:"整張圖保留，空處填純色",
+    fitBlurT:"模糊背景",
+    fitBlurD:"整張圖保留，空處用模糊的原圖填",
+    bgColorLabel:"留白顏色",
+    fitHint:"怕裁掉人頭和文字就選「留白填充」或「模糊背景」；想要畫面鋪滿選「裁剪填滿」。",
+    transformLegend:"方向不對？旋轉 / 翻轉",
+    rotateAll:"↻ 全部旋轉 90°",
+    flipAll:"⇋ 全部水平翻轉",
+    transformHint:"也可以在下面每張圖片旁單獨旋轉/翻轉，處理時生效；改完記得重新點「開始處理」。",
+    btnRotate:"↻ 旋轉",
+    btnFlip:"⇋ 翻轉",
+    stateRotated:"已旋轉 {deg}°",
+    stateFlipped:"已水平翻轉",
+    targetLegend:"壓到指定大小（報名、傳附件常用）",
+    targetLabel:"目標大小（KB，填 0 或留空 = 不限制）",
+    targetPlaceholder:"例如 200",
+    targetOff:"不限制",
+    targetHint:"填了目標後，單張處理會自動調整清晰度，盡量壓到目標以內；實在壓不到會如實告訴你最小能到多少。建議配合 JPG 使用。",
+    targetProNote:"多張一起按目標大小批次處理是 Pro 規劃功能（即將推出）；現在逐張點「處理這張」同樣能用，免費。",
+    targetMet:"✅ 已壓到 {size}，在目標 {kb} KB 以內。",
+    targetMiss:"⚠️ 最小只能壓到 {size}，達不到 {kb} KB。可以選小一點的尺寸、改用 JPG，再處理一次。",
+    targetBatchNote:"ℹ️ 這次是批次處理，目標大小沒有生效（批次目標大小是 Pro 規劃功能）。逐張點「處理這張」即可免費按目標大小壓縮。",
+    compareBefore:"處理前",
+    compareAfter:"處理後",
+    compareHint:"拖動滑桿對比處理前後",
+    free6:"✅ 貼上加入、旋轉翻轉、留白/模糊填充、單張壓到指定 KB、處理前後對比",
+    faq5Q:"報名要求照片 200KB 以內，怎麼辦？",
+    faq5A:"在第 2 步「壓到指定大小」填 200，格式選 JPG，點「處理這張」，工具會自動調整清晰度壓到 200KB 以內；如果原圖太大壓不到，會告訴你最小能壓到多少，這時可以再選一個小一點的尺寸重試。"
   },
   "en": {
     metaTitle:"Orange Toolbox - Compress, crop & convert images (no upload)", metaDesc:"Orange Toolbox is a free in-browser toolset. Its first tool compresses images, converts JPG/PNG/WebP, fits Xiaohongshu 3:4 and Douyin 9:16 sizes, and adds text watermarks. Images never leave your device.",
@@ -278,7 +353,7 @@
     footerMain:"<strong>Orange Toolbox</strong> · Images are processed only in your browser. Nothing is uploaded or collected.",
     footerSub:"Free to use. Please check results before posting; platform size rules follow each platform's latest guidance.",
     footerBefore:"If this tool helped you, feel free to", footerSponsor:"support the author", footerOr:"or", footerPro:"see the Pro version",
-    successSupportText:"🎉 Done! This tool is free and never uploads your images. If it helped, consider buying the author a milk tea to keep the toolbox growing.", successSupportLink:"☕ Support the author", pricingTitle:"Free vs Pro", pricingSub:"Core features are fully free. Pro is a convenience upgrade for frequent users, on its way.", freeTitle:"Free", freePrice:"¥0 · free forever", free1:"✅ Compress & crop (Xiaohongshu/Douyin/avatar)", free2:"✅ JPG / PNG / WebP conversion", free3:"✅ Text watermark", free4:"✅ Batch processing, download one by one", free5:"✅ No uploads, no sign-up, five languages", proTitle:"Pro", proPrice:"Test price ¥9.9/mo (~US$1.4) · ¥69/yr (~US$9.7)", pro1:"⭐ ZIP batch download (coming soon)", pro2:"⭐ More platform templates (coming soon)", pro3:"⭐ Logo / image watermark (coming soon)", pro4:"⭐ Target-size compression, e.g. under 200KB (coming soon)", pro5:"⭐ Saved presets (coming soon)", proComing:"Pro is coming soon", proBtnGo:"Get Pro (test price ¥9.9/mo)", pricingNote:"Pro is still being built and validated — nothing is charged now. Final price is shown at checkout. Support the author or tell us on GitHub which feature you want most.",
+    successSupportText:"🎉 Done! This tool is free and never uploads your images. If it helped, consider buying the author a milk tea to keep the toolbox growing.", successSupportLink:"☕ Support the author", pricingTitle:"Free vs Pro", pricingSub:"Core features are fully free. Pro is a convenience upgrade for frequent users, on its way.", freeTitle:"Free", freePrice:"¥0 · free forever", free1:"✅ Compress & crop (Xiaohongshu/Douyin/avatar)", free2:"✅ JPG / PNG / WebP conversion", free3:"✅ Text watermark", free4:"✅ Batch processing, download one by one", free5:"✅ No uploads, no sign-up, five languages", proTitle:"Pro", proPrice:"Test price ¥9.9/mo (~US$1.4) · ¥69/yr (~US$9.7)", pro1:"⭐ ZIP batch download (coming soon)", pro2:"⭐ More platform templates (coming soon)", pro3:"⭐ Logo / image watermark (coming soon)", pro4:"⭐ Batch target-size compression for many images (coming soon)", pro5:"⭐ Saved presets (coming soon)", proComing:"Pro is coming soon", proBtnGo:"Get Pro (test price ¥9.9/mo)", pricingNote:"Pro is still being built and validated — nothing is charged now. Final price is shown at checkout. Support the author or tell us on GitHub which feature you want most.",
     statusSkipped:"Skipped: {list}", notImage:"{name} (not an image)",
     statusAdded:"✅ Added {n} image(s). Next: check the goal below, then tap the big “Start processing” button.",
     statusClear:"Cleared. Next: choose the next batch — your settings are kept.",
@@ -297,7 +372,41 @@
     resultCompare:"Before {before} → After {after} ({w} × {h}) · ",
     savePct:"{pct}% smaller", growPct:"{pct}% bigger (lower the quality, or try JPG)", sameSize:"about the same size",
     btnProcessOne:"Process this one", btnReprocess:"Reprocess", btnProcessing:"Processing…", btnDownload:"⬇ Download", btnRemove:"Remove",
-    previewAlt:"Preview of {name}"
+    previewAlt:"Preview of {name}",
+    pasteHint:"You can also paste: after taking a screenshot press Ctrl+V (⌘V on Mac) to add it. On phones, long-press a text field and choose Paste.",
+    exifNote:"🔒 Privacy: images are redrawn when processed, so EXIF details like photo location and device are not carried into the new file.",
+    fitLegend:"What if it doesn't fit? (Fit mode)",
+    fitCropT:"Crop to fill",
+    fitCropD:"Fills the frame; edges may be cut off",
+    fitPadT:"Pad with color",
+    fitPadD:"Keeps the whole image; empty space gets a solid color",
+    fitBlurT:"Blurred background",
+    fitBlurD:"Keeps the whole image; empty space gets a blurred copy",
+    bgColorLabel:"Padding color",
+    fitHint:"Choose padding or blurred background to avoid cutting off heads and text; choose crop to fill the frame.",
+    transformLegend:"Wrong direction? Rotate / flip",
+    rotateAll:"↻ Rotate all 90°",
+    flipAll:"⇋ Flip all horizontally",
+    transformHint:"You can also rotate/flip each image below; it applies when processing. Remember to process again after changing.",
+    btnRotate:"↻ Rotate",
+    btnFlip:"⇋ Flip",
+    stateRotated:"Rotated {deg}°",
+    stateFlipped:"Flipped horizontally",
+    targetLegend:"Compress to a target size (forms & attachments)",
+    targetLabel:"Target size (KB; 0 or empty = no limit)",
+    targetPlaceholder:"e.g. 200",
+    targetOff:"No limit",
+    targetHint:"With a target set, single-image processing adjusts quality automatically to fit. If it can't, we'll honestly tell you the smallest possible. JPG works best.",
+    targetProNote:"Batch target-size for many images at once is a planned Pro feature (coming soon). For now, process images one by one — it's free.",
+    targetMet:"✅ Compressed to {size}, within your {kb} KB target.",
+    targetMiss:"⚠️ The smallest we can reach is {size}, above your {kb} KB target. Try a smaller size or JPG and process again.",
+    targetBatchNote:"ℹ️ This was a batch run, so the target size was not applied (batch target-size is a planned Pro feature). Process each image individually to use it free.",
+    compareBefore:"Before",
+    compareAfter:"After",
+    compareHint:"Drag the slider to compare before and after",
+    free6:"✅ Paste to add, rotate/flip, pad/blur fit, single-image target KB, before/after compare",
+    faq5Q:"A form requires my photo under 200KB. What do I do?",
+    faq5A:"In step 2, enter 200 under target size, choose JPG, and process that image. Quality adjusts automatically to fit 200KB; if the original is too large, we'll tell you the smallest possible so you can retry with smaller dimensions."
   },
   "ja": {
     metaTitle:"オレンジツールボックス - 画像圧縮・切り抜き・形式変換（アップロードなし）", metaDesc:"オレンジツールボックスは無料のブラウザ内ツール集です。最初のツールは画像圧縮、JPG/PNG/WebP変換、小紅書（RED）3:4・抖音（Douyin）9:16サイズ調整、文字透かしに対応。画像は端末から出ません。",
@@ -358,7 +467,7 @@
     footerMain:"<strong>オレンジツールボックス</strong> · 画像はブラウザ内でのみ処理します。アップロードも収集もありません。",
     footerSub:"無料で使えます。投稿前に結果を確認してください。サイズのルールは各サービスの最新案内に従ってください。",
     footerBefore:"役に立ったら、よければ", footerSponsor:"作者を応援", footerOr:"または", footerPro:"Pro版を見る",
-    successSupportText:"🎉 できました！このツールは無料で、画像もアップロードしません。役に立ったら、作者にミルクティーをごちそうして応援してください。", successSupportLink:"☕ 作者を応援", pricingTitle:"無料版 vs Pro版", pricingSub:"核となる機能はすべて無料。Proは頻繁に使う人向けの便利アップグレードで、準備中です。", freeTitle:"無料版", freePrice:"¥0 · ずっと無料", free1:"✅ 圧縮・切り抜き（小紅書/抖音/アイコン）", free2:"✅ JPG / PNG / WebP 形式変換", free3:"✅ 文字透かし", free4:"✅ 一括処理、1枚ずつ保存", free5:"✅ アップロードなし、登録不要、5言語対応", proTitle:"Pro版", proPrice:"テスト価格 ¥9.9/月（約US$1.4）· ¥69/年（約US$9.7）", pro1:"⭐ ZIP一括保存（近日公開）", pro2:"⭐ プラットフォーム用テンプレート追加（近日公開）", pro3:"⭐ ロゴ / 画像透かし（近日公開）", pro4:"⭐ 目標サイズ圧縮（例：200KB以内）（近日公開）", pro5:"⭐ よく使う設定の保存（近日公開）", proComing:"Proは近日公開、お楽しみに", proBtnGo:"Proを始める（テスト価格 ¥9.9/月）", pricingNote:"Proは開発・検証中です。今クリックしても料金はかかりません。最終価格は支払いページで確認してください。作者を応援するか、GitHubで欲しい機能を教えてください。",
+    successSupportText:"🎉 できました！このツールは無料で、画像もアップロードしません。役に立ったら、作者にミルクティーをごちそうして応援してください。", successSupportLink:"☕ 作者を応援", pricingTitle:"無料版 vs Pro版", pricingSub:"核となる機能はすべて無料。Proは頻繁に使う人向けの便利アップグレードで、準備中です。", freeTitle:"無料版", freePrice:"¥0 · ずっと無料", free1:"✅ 圧縮・切り抜き（小紅書/抖音/アイコン）", free2:"✅ JPG / PNG / WebP 形式変換", free3:"✅ 文字透かし", free4:"✅ 一括処理、1枚ずつ保存", free5:"✅ アップロードなし、登録不要、5言語対応", proTitle:"Pro版", proPrice:"テスト価格 ¥9.9/月（約US$1.4）· ¥69/年（約US$9.7）", pro1:"⭐ ZIP一括保存（近日公開）", pro2:"⭐ プラットフォーム用テンプレート追加（近日公開）", pro3:"⭐ ロゴ / 画像透かし（近日公開）", pro4:"⭐ 一括の目標サイズ圧縮（近日公開）", pro5:"⭐ よく使う設定の保存（近日公開）", proComing:"Proは近日公開、お楽しみに", proBtnGo:"Proを始める（テスト価格 ¥9.9/月）", pricingNote:"Proは開発・検証中です。今クリックしても料金はかかりません。最終価格は支払いページで確認してください。作者を応援するか、GitHubで欲しい機能を教えてください。",
     statusSkipped:"スキップしました：{list}", notImage:"{name}（画像ではありません）",
     statusAdded:"✅ {n}枚追加しました。次に、下の目的を確認して大きな「処理を開始」をタップしてください。",
     statusClear:"クリアしました。次に、次の分の画像を選んでください。設定は保持されています。",
@@ -377,7 +486,41 @@
     resultCompare:"処理前 {before} → 処理後 {after}（{w} × {h}）· ",
     savePct:"{pct}%小さく", growPct:"{pct}%大きく（画質を下げるかJPGでお試しください）", sameSize:"ほぼ同じ大きさ",
     btnProcessOne:"この1枚を処理", btnReprocess:"再処理", btnProcessing:"処理中…", btnDownload:"⬇ 保存", btnRemove:"外す",
-    previewAlt:"{name}のプレビュー"
+    previewAlt:"{name}のプレビュー",
+    pasteHint:"貼り付けもできます：スクリーンショットの後 Ctrl+V（Mac は ⌘V）で追加。スマホでは入力欄を長押しして「ペースト」も試せます。",
+    exifNote:"🔒 プライバシー：処理時に画像を描き直すため、撮影場所や機種などの EXIF 情報は新しい画像に含まれません。",
+    fitLegend:"収まらない時は？（合わせ方）",
+    fitCropT:"切り抜いて埋める",
+    fitCropD:"画面いっぱい、端が切れる場合あり",
+    fitPadT:"余白で埋める",
+    fitPadD:"画像全体を残し、空きを単色で埋める",
+    fitBlurT:"ぼかし背景",
+    fitBlurD:"画像全体を残し、空きをぼかした原画で埋める",
+    bgColorLabel:"余白の色",
+    fitHint:"頭や文字が切れるのが心配なら「余白」か「ぼかし背景」、画面いっぱいにしたいなら「切り抜き」を選んでください。",
+    transformLegend:"向きが違う？回転 / 反転",
+    rotateAll:"↻ すべて90°回転",
+    flipAll:"⇋ すべて左右反転",
+    transformHint:"下の各画像でも個別に回転/反転できます。処理時に反映されます。変更後はもう一度処理してください。",
+    btnRotate:"↻ 回転",
+    btnFlip:"⇋ 反転",
+    stateRotated:"{deg}°回転済み",
+    stateFlipped:"左右反転済み",
+    targetLegend:"指定サイズまで圧縮（申込・添付に便利）",
+    targetLabel:"目標サイズ（KB、0または空欄＝制限なし）",
+    targetPlaceholder:"例：200",
+    targetOff:"制限なし",
+    targetHint:"目標を設定すると、1枚ずつの処理で画質を自動調整して収めます。届かない場合は最小サイズを正直にお知らせします。JPGがおすすめです。",
+    targetProNote:"複数枚まとめて目標サイズにする機能はPro予定（近日公開）です。今は1枚ずつ処理すれば無料で使えます。",
+    targetMet:"✅ {size} まで圧縮でき、目標 {kb} KB 以内です。",
+    targetMiss:"⚠️ 最小でも {size} で、目標 {kb} KB に届きません。小さいサイズやJPGで再処理してください。",
+    targetBatchNote:"ℹ️ 今回は一括処理のため目標サイズは適用されませんでした（一括の目標サイズはPro予定）。1枚ずつ処理すれば無料で使えます。",
+    compareBefore:"処理前",
+    compareAfter:"処理後",
+    compareHint:"スライダーをドラッグして前後を比較",
+    free6:"✅ 貼り付け追加、回転・反転、余白/ぼかし、1枚の目標KB圧縮、前後比較",
+    faq5Q:"申込で写真200KB以内と言われたら？",
+    faq5A:"ステップ2の「指定サイズ」に200と入力し、JPGを選んでその画像を処理してください。画質を自動調整して200KB以内に収めます。元画像が大きすぎる場合は最小サイズをお知らせするので、小さい寸法で再試行してください。"
   },
   "es": {
     metaTitle:"Orange Toolbox - Comprime, recorta y convierte imágenes (sin subirlas)", metaDesc:"Orange Toolbox es un conjunto gratuito de herramientas en el navegador. Su primera herramienta comprime imágenes, convierte JPG/PNG/WebP, adapta tamaños de Xiaohongshu 3:4 y Douyin 9:16 y añade marcas de agua. Las imágenes nunca salen de tu dispositivo.",
@@ -438,7 +581,7 @@
     footerMain:"<strong>Orange Toolbox</strong> · Las imágenes se procesan solo en tu navegador. Nada se sube ni se recopila.",
     footerSub:"Gratis. Revisa el resultado antes de publicar; las reglas de tamaño siguen la guía oficial de cada plataforma.",
     footerBefore:"Si esta herramienta te ayudó, puedes", footerSponsor:"apoyar al autor", footerOr:"o", footerPro:"ver la versión Pro",
-    successSupportText:"🎉 ¡Listo! Esta herramienta es gratis y nunca sube tus imágenes. Si te ayudó, invita al autor a un té con leche para que el proyecto siga.", successSupportLink:"☕ Apoyar al autor", pricingTitle:"Gratis vs Pro", pricingSub:"Las funciones principales son totalmente gratis. Pro es una mejora de comodidad para usuarios frecuentes, en camino.", freeTitle:"Gratis", freePrice:"¥0 · gratis para siempre", free1:"✅ Comprimir y recortar (Xiaohongshu/Douyin/avatar)", free2:"✅ Conversión JPG / PNG / WebP", free3:"✅ Marca de agua de texto", free4:"✅ Procesamiento por lotes, descarga individual", free5:"✅ Sin subidas, sin registro, cinco idiomas", proTitle:"Pro", proPrice:"Precio de prueba ¥9.9/mes (~US$1.4) · ¥69/año (~US$9.7)", pro1:"⭐ Descarga en ZIP (próximamente)", pro2:"⭐ Más plantillas de plataformas (próximamente)", pro3:"⭐ Marca de agua con logo/imagen (próximamente)", pro4:"⭐ Compresión a tamaño objetivo, ej. menos de 200KB (próximamente)", pro5:"⭐ Ajustes guardados (próximamente)", proComing:"Pro llegará pronto", proBtnGo:"Obtener Pro (precio de prueba ¥9.9/mes)", pricingNote:"Pro aún se está construyendo y validando: ahora no se cobra nada. El precio final se muestra al pagar. Apoya al autor o cuéntanos en GitHub qué función quieres más.",
+    successSupportText:"🎉 ¡Listo! Esta herramienta es gratis y nunca sube tus imágenes. Si te ayudó, invita al autor a un té con leche para que el proyecto siga.", successSupportLink:"☕ Apoyar al autor", pricingTitle:"Gratis vs Pro", pricingSub:"Las funciones principales son totalmente gratis. Pro es una mejora de comodidad para usuarios frecuentes, en camino.", freeTitle:"Gratis", freePrice:"¥0 · gratis para siempre", free1:"✅ Comprimir y recortar (Xiaohongshu/Douyin/avatar)", free2:"✅ Conversión JPG / PNG / WebP", free3:"✅ Marca de agua de texto", free4:"✅ Procesamiento por lotes, descarga individual", free5:"✅ Sin subidas, sin registro, cinco idiomas", proTitle:"Pro", proPrice:"Precio de prueba ¥9.9/mes (~US$1.4) · ¥69/año (~US$9.7)", pro1:"⭐ Descarga en ZIP (próximamente)", pro2:"⭐ Más plantillas de plataformas (próximamente)", pro3:"⭐ Marca de agua con logo/imagen (próximamente)", pro4:"⭐ Tamaño objetivo por lotes para muchas imágenes (próximamente)", pro5:"⭐ Ajustes guardados (próximamente)", proComing:"Pro llegará pronto", proBtnGo:"Obtener Pro (precio de prueba ¥9.9/mes)", pricingNote:"Pro aún se está construyendo y validando: ahora no se cobra nada. El precio final se muestra al pagar. Apoya al autor o cuéntanos en GitHub qué función quieres más.",
     statusSkipped:"Omitido: {list}", notImage:"{name} (no es una imagen)",
     statusAdded:"✅ Se añadieron {n} imagen(es). Siguiente: revisa el objetivo de abajo y toca el botón grande «Empezar a procesar».",
     statusClear:"Limpio. Siguiente: elige el próximo lote; tus ajustes se conservan.",
@@ -457,7 +600,41 @@
     resultCompare:"Antes {before} → Después {after} ({w} × {h}) · ",
     savePct:"{pct}% más pequeña", growPct:"{pct}% más grande (baja la calidad o prueba JPG)", sameSize:"prácticamente igual",
     btnProcessOne:"Procesar esta", btnReprocess:"Reprocesar", btnProcessing:"Procesando…", btnDownload:"⬇ Descargar", btnRemove:"Quitar",
-    previewAlt:"Vista previa de {name}"
+    previewAlt:"Vista previa de {name}",
+    pasteHint:"También puedes pegar: tras una captura pulsa Ctrl+V (⌘V en Mac) para añadirla. En el móvil, mantén pulsado un campo y elige Pegar.",
+    exifNote:"🔒 Privacidad: al procesar, la imagen se redibuja, así que datos EXIF como ubicación y dispositivo no pasan al archivo nuevo.",
+    fitLegend:"¿Y si no encaja? (Modo de ajuste)",
+    fitCropT:"Recortar para llenar",
+    fitCropD:"Llena el marco; los bordes pueden cortarse",
+    fitPadT:"Rellenar con color",
+    fitPadD:"Conserva toda la imagen; el espacio vacío lleva un color sólido",
+    fitBlurT:"Fondo difuminado",
+    fitBlurD:"Conserva toda la imagen; el espacio vacío lleva una copia difuminada",
+    bgColorLabel:"Color de relleno",
+    fitHint:"Elige relleno o fondo difuminado para no cortar cabezas ni texto; elige recortar para llenar el marco.",
+    transformLegend:"¿Dirección incorrecta? Girar / voltear",
+    rotateAll:"↻ Girar todo 90°",
+    flipAll:"⇋ Voltear todo",
+    transformHint:"También puedes girar/voltear cada imagen abajo; se aplica al procesar. Recuerda procesar de nuevo tras cambiar.",
+    btnRotate:"↻ Girar",
+    btnFlip:"⇋ Voltear",
+    stateRotated:"Girada {deg}°",
+    stateFlipped:"Volteada horizontalmente",
+    targetLegend:"Comprimir a un tamaño objetivo (formularios y adjuntos)",
+    targetLabel:"Tamaño objetivo (KB; 0 o vacío = sin límite)",
+    targetPlaceholder:"ej. 200",
+    targetOff:"Sin límite",
+    targetHint:"Con un objetivo, el procesamiento individual ajusta la calidad automáticamente. Si no se puede, te diremos el mínimo posible. JPG funciona mejor.",
+    targetProNote:"El tamaño objetivo por lotes es una función Pro planificada (próximamente). Por ahora procesa una a una: es gratis.",
+    targetMet:"✅ Comprimida a {size}, dentro de tu objetivo de {kb} KB.",
+    targetMiss:"⚠️ Lo mínimo posible es {size}, por encima de tu objetivo de {kb} KB. Prueba un tamaño menor o JPG y procesa de nuevo.",
+    targetBatchNote:"ℹ️ Fue un procesamiento por lotes, así que el tamaño objetivo no se aplicó (es función Pro planificada). Procesa cada imagen por separado para usarlo gratis.",
+    compareBefore:"Antes",
+    compareAfter:"Después",
+    compareHint:"Arrastra el control para comparar antes y después",
+    free6:"✅ Pegar para añadir, girar/voltear, relleno/difuminado, KB objetivo individual, comparación antes/después",
+    faq5Q:"Un formulario pide mi foto en menos de 200KB, ¿qué hago?",
+    faq5A:"En el paso 2 escribe 200 en tamaño objetivo, elige JPG y procesa esa imagen. La calidad se ajusta sola para caber en 200KB; si el original es demasiado grande, te diremos el mínimo posible para reintentar con dimensiones menores."
   }
   };
   var currentLang = "zh-CN";
@@ -476,6 +653,7 @@
   var items = []; // {id,file,url,width,height,error,processed:{blob,url,size,width,height,ext}|null,busy}
   var nextId = 1;
   var selectedPreset = { name: "original", w: 0, h: 0 };
+  var fitMode = "crop"; // crop 裁剪填满 / pad 留白 / blur 模糊背景
 
   /* ---------- 变现链接（config.js 为空时不显示） ---------- */
   var currentSponsorUrl = "";
@@ -555,6 +733,61 @@
     return (i > 0 ? name.slice(0, i) : name) || "image";
   }
 
+  /* ---------- 纯逻辑（可单测） ---------- */
+  function orientedSize(w, h, rotation) {
+    return (rotation % 180 === 90) ? { w: h, h: w } : { w: w, h: h };
+  }
+  // 适配计算：crop 返回源裁剪区+铺满目标；pad/blur 返回整图+目标内含区
+  function fitRects(srcW, srcH, dstW, dstH, mode) {
+    var srcRatio = srcW / srcH, dstRatio = dstW / dstH;
+    if (mode === "crop") {
+      var sw = srcW, sh = srcH, sx = 0, sy = 0;
+      if (srcRatio > dstRatio) { sw = Math.round(srcH * dstRatio); sx = Math.round((srcW - sw) / 2); }
+      else if (srcRatio < dstRatio) { sh = Math.round(srcW / dstRatio); sy = Math.round((srcH - sh) / 2); }
+      return { sx: sx, sy: sy, sw: sw, sh: sh, dx: 0, dy: 0, dw: dstW, dh: dstH };
+    }
+    var scale = Math.min(dstW / srcW, dstH / srcH);
+    var dw = Math.max(1, Math.round(srcW * scale)), dh = Math.max(1, Math.round(srcH * scale));
+    return { sx: 0, sy: 0, sw: srcW, sh: srcH, dx: Math.round((dstW - dw) / 2), dy: Math.round((dstH - dh) / 2), dw: dw, dh: dh };
+  }
+  function buildDownloadName(fileName, presetName, w, h, ext, targetKB) {
+    var base = baseName(fileName || "image").replace(/[\s\\/:*?"<>|]+/g, "-").replace(/^-+|-+$/g, "") || "image";
+    var tag = (presetName || "original").replace(/[^a-z0-9-]/gi, "");
+    var name = base + "_" + tag + "_" + w + "x" + h;
+    if (targetKB > 0) name += "_" + targetKB + "kb";
+    return name + "." + ext;
+  }
+  // 二分质量逼近目标字节数：encode(q)->Promise<{size,...}>，返回达标的最高质量结果或最小结果
+  function findQualityForTarget(encode, targetBytes) {
+    var lo = 0.05, hi = 0.95, best = null, smallest = null, tries = 0;
+    function step() {
+      if (tries >= 9 || hi - lo < 0.02) {
+        var pick = best || smallest;
+        return Promise.resolve({ blob: pick.blob, quality: pick.quality, met: !!best, minSize: smallest.blob.size });
+      }
+      var q = tries === 0 ? hi : (lo + hi) / 2;
+      tries++;
+      return encode(q).then(function (blob) {
+        if (!blob) return step();
+        if (!smallest || blob.size < smallest.blob.size) smallest = { blob: blob, quality: q };
+        if (blob.size <= targetBytes) {
+          if (!best || q > best.quality) best = { blob: blob, quality: q };
+          if (tries === 1) { // 最高质量已达标，直接用
+            return { blob: blob, quality: q, met: true, minSize: blob.size };
+          }
+          lo = q;
+        } else {
+          hi = q;
+        }
+        return step();
+      });
+    }
+    return step();
+  }
+  if (typeof window !== "undefined") {
+    window.__orangeToolboxTest = { orientedSize: orientedSize, fitRects: fitRects, buildDownloadName: buildDownloadName, findQualityForTarget: findQualityForTarget };
+  }
+
   // 检测浏览器是否支持导出 WebP
   var webpSupported = null;
   function supportsWebP() {
@@ -603,7 +836,7 @@
       }
       var item = {
         id: nextId++, file: file, url: URL.createObjectURL(file),
-        width: 0, height: 0, errorKey: "", processed: null, busy: false
+        width: 0, height: 0, errorKey: "", processed: null, busy: false, rotation: 0, flip: false
       };
       if (file.size > MAX_FILE_BYTES) {
         item.errorKey = "errTooBig";
@@ -683,10 +916,13 @@
 
       var meta = document.createElement("p");
       meta.className = "file-meta";
+      var stateBits = [];
+      if (item.rotation) stateBits.push(t("stateRotated", { deg: item.rotation }));
+      if (item.flip) stateBits.push(t("stateFlipped"));
       meta.textContent = t("fileOriginal", {
         dim: item.width ? item.width + " × " + item.height : t("fileReading"),
         size: formatBytes(item.file.size)
-      });
+      }) + (stateBits.length ? " · " + stateBits.join(" · ") : "");
       main.appendChild(meta);
 
       if (item.errorKey) {
@@ -715,6 +951,51 @@
         result.textContent = t("resultCompare", { before: formatBytes(item.file.size), after: formatBytes(p.size), w: p.width, h: p.height });
         result.appendChild(span);
         main.appendChild(result);
+        if (p.targetKB > 0) {
+          var tn = document.createElement("p");
+          tn.className = "target-note " + (p.targetMet ? "is-met" : "is-miss");
+          tn.textContent = p.targetMet
+            ? t("targetMet", { size: formatBytes(p.size), kb: p.targetKB })
+            : t("targetMiss", { size: formatBytes(p.minSize || p.size), kb: p.targetKB });
+          main.appendChild(tn);
+        }
+        // 处理前后对比滑杆
+        var cmp = document.createElement("div");
+        cmp.className = "compare";
+        cmp.style.aspectRatio = p.width + " / " + p.height;
+        var afterImg = document.createElement("img");
+        afterImg.className = "compare-after";
+        afterImg.src = p.url;
+        afterImg.alt = t("compareAfter");
+        var beforeImg = document.createElement("img");
+        beforeImg.className = "compare-before";
+        beforeImg.src = item.url;
+        beforeImg.alt = t("compareBefore");
+        var labB = document.createElement("span");
+        labB.className = "compare-label is-before";
+        labB.textContent = t("compareBefore");
+        var labA = document.createElement("span");
+        labA.className = "compare-label is-after";
+        labA.textContent = t("compareAfter");
+        var line = document.createElement("div");
+        line.className = "compare-line";
+        var range = document.createElement("input");
+        range.type = "range";
+        range.min = "0"; range.max = "100"; range.value = "50";
+        range.className = "compare-range";
+        range.setAttribute("aria-label", t("compareHint"));
+        range.addEventListener("input", function () {
+          var v = parseInt(range.value, 10);
+          beforeImg.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+          line.style.left = v + "%";
+        });
+        cmp.appendChild(afterImg);
+        cmp.appendChild(beforeImg);
+        cmp.appendChild(labB);
+        cmp.appendChild(labA);
+        cmp.appendChild(line);
+        cmp.appendChild(range);
+        main.appendChild(cmp);
       }
 
       var actions = document.createElement("div");
@@ -728,11 +1009,27 @@
       processBtn.addEventListener("click", function () { processItem(item); });
       actions.appendChild(processBtn);
 
+      var rotateBtn = document.createElement("button");
+      rotateBtn.type = "button";
+      rotateBtn.className = "btn btn-outline btn-small";
+      rotateBtn.textContent = t("btnRotate");
+      rotateBtn.disabled = item.busy || !item.width;
+      rotateBtn.addEventListener("click", function () { rotateItem(item); });
+      actions.appendChild(rotateBtn);
+
+      var flipBtn = document.createElement("button");
+      flipBtn.type = "button";
+      flipBtn.className = "btn btn-outline btn-small";
+      flipBtn.textContent = t("btnFlip");
+      flipBtn.disabled = item.busy || !item.width;
+      flipBtn.addEventListener("click", function () { flipItem(item); });
+      actions.appendChild(flipBtn);
+
       if (item.processed) {
         var dl = document.createElement("a");
         dl.className = "btn btn-primary btn-small";
         dl.href = item.processed.url;
-        dl.download = baseName(item.file.name) + "-orange." + item.processed.ext;
+        dl.download = buildDownloadName(item.file.name, item.processed.presetName, item.processed.width, item.processed.height, item.processed.ext, item.processed.targetKB);
         dl.textContent = t("btnDownload");
         actions.appendChild(dl);
       }
@@ -748,6 +1045,20 @@
       li.appendChild(main);
       els.fileList.appendChild(li);
     });
+  }
+
+  function clearProcessed(item) {
+    if (item.processed) { URL.revokeObjectURL(item.processed.url); item.processed = null; }
+  }
+  function rotateItem(item) {
+    item.rotation = (item.rotation + 90) % 360;
+    clearProcessed(item);
+    render();
+  }
+  function flipItem(item) {
+    item.flip = !item.flip;
+    clearProcessed(item);
+    render();
   }
 
   function removeItem(item) {
@@ -774,7 +1085,7 @@
   /* ---------- 处理逻辑 ---------- */
   function targetSize(item) {
     if (selectedPreset.name === "original") {
-      return { w: item.width, h: item.height };
+      return orientedSize(item.width, item.height, item.rotation || 0);
     }
     if (selectedPreset.name === "custom") {
       var w = parseInt(els.customW.value, 10);
@@ -813,7 +1124,7 @@
     ctx.restore();
   }
 
-  function processItem(item) {
+  function processItem(item, fromBatch) {
     if (!item.width) return Promise.resolve(false);
     var target = targetSize(item);
     if (!target) {
@@ -830,35 +1141,58 @@
       fellBack = true;
     }
     var quality = parseInt(els.qualityRange.value, 10) / 100;
+    var targetKB = parseInt(els.targetKB.value, 10) || 0;
+    // 批量目标大小是 Pro 规划功能：批量时不生效（已在界面如实说明），逐张处理免费可用
+    var applyTarget = targetKB > 0 && !(fromBatch && items.length > 1);
+    var presetName = selectedPreset.name;
+    var mode = presetName === "original" ? "crop" : fitMode;
+    var bg = els.bgColor.value || "#ffffff";
 
     return new Promise(function (resolve) {
       var img = new Image();
       img.onload = function () {
         try {
+          // 1) 先按旋转/翻转生成方向正确的源画布（canvas 重绘天然不带 EXIF）
+          var os = orientedSize(item.width, item.height, item.rotation || 0);
+          var src = document.createElement("canvas");
+          src.width = os.w; src.height = os.h;
+          var sctx = src.getContext("2d");
+          sctx.translate(os.w / 2, os.h / 2);
+          sctx.rotate((item.rotation || 0) * Math.PI / 180);
+          if (item.flip) sctx.scale(-1, 1);
+          sctx.drawImage(img, -item.width / 2, -item.height / 2);
+
+          // 2) 按适配方式绘制到目标画布
           var canvas = document.createElement("canvas");
           canvas.width = target.w;
           canvas.height = target.h;
           var ctx = canvas.getContext("2d");
-          // JPG 无透明通道，先铺白底，避免透明区域变黑
-          if (mime === "image/jpeg") {
-            ctx.fillStyle = "#ffffff";
+          if (mime === "image/jpeg" || mode === "pad") {
+            ctx.fillStyle = mode === "pad" ? bg : "#ffffff";
             ctx.fillRect(0, 0, target.w, target.h);
           }
-          // 居中裁剪填满：按目标宽高比裁出源图中央区域
-          var srcRatio = item.width / item.height;
-          var dstRatio = target.w / target.h;
-          var sx = 0, sy = 0, sw = item.width, sh = item.height;
-          if (srcRatio > dstRatio) {
-            sw = Math.round(item.height * dstRatio);
-            sx = Math.round((item.width - sw) / 2);
-          } else if (srcRatio < dstRatio) {
-            sh = Math.round(item.width / dstRatio);
-            sy = Math.round((item.height - sh) / 2);
+          var r = fitRects(os.w, os.h, target.w, target.h, mode);
+          if (mode === "blur") {
+            // 模糊背景：先把裁剪填满的图缩到很小再放大，得到柔和模糊（不依赖 ctx.filter，兼容旧 Safari）
+            var cropR = fitRects(os.w, os.h, target.w, target.h, "crop");
+            var tiny = document.createElement("canvas");
+            tiny.width = Math.max(8, Math.round(target.w / 28));
+            tiny.height = Math.max(8, Math.round(target.h / 28));
+            tiny.getContext("2d").drawImage(src, cropR.sx, cropR.sy, cropR.sw, cropR.sh, 0, 0, tiny.width, tiny.height);
+            ctx.imageSmoothingEnabled = true;
+            ctx.drawImage(tiny, 0, 0, target.w, target.h);
+            ctx.fillStyle = "rgba(0,0,0,0.08)";
+            ctx.fillRect(0, 0, target.w, target.h);
           }
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, target.w, target.h);
+          ctx.drawImage(src, r.sx, r.sy, r.sw, r.sh, r.dx, r.dy, r.dw, r.dh);
           drawWatermark(ctx, target.w, target.h);
 
-          canvas.toBlob(function (blob) {
+          function encode(q) {
+            return new Promise(function (res) {
+              canvas.toBlob(function (blob) { res(blob); }, mime, q);
+            });
+          }
+          function finish(blob, targetInfo) {
             item.busy = false;
             if (!blob) {
               item.errorKey = "errExport";
@@ -875,7 +1209,11 @@
               size: blob.size,
               width: target.w,
               height: target.h,
-              ext: extForMime(actualMime)
+              ext: extForMime(actualMime),
+              presetName: presetName,
+              targetKB: applyTarget ? targetKB : 0,
+              targetMet: targetInfo ? targetInfo.met : false,
+              minSize: targetInfo ? targetInfo.minSize : blob.size
             };
             if (item.file.size <= MAX_FILE_BYTES) item.errorKey = "";
             render();
@@ -885,7 +1223,20 @@
               setStatusKey("statusActualFormat", { ext: extForMime(actualMime).toUpperCase() }, "warn");
             }
             resolve(true);
-          }, mime, quality);
+          }
+
+          if (applyTarget && mime !== "image/png") {
+            findQualityForTarget(encode, targetKB * 1024).then(function (info) {
+              finish(info.blob, info);
+            });
+          } else if (applyTarget) {
+            // PNG 无质量参数，只能如实报告能否达标
+            encode(quality).then(function (blob) {
+              finish(blob, blob ? { met: blob.size <= targetKB * 1024, minSize: blob.size } : null);
+            });
+          } else {
+            encode(quality).then(function (blob) { finish(blob, null); });
+          }
         } catch (e) {
           item.busy = false;
           item.errorKey = "errProcess";
@@ -911,12 +1262,15 @@
     var okCount = 0;
     items.slice().forEach(function (item) {
       chain = chain.then(function () {
-        return processItem(item).then(function (ok) { if (ok) okCount++; });
+        return processItem(item, true).then(function (ok) { if (ok) okCount++; });
       });
     });
     chain.then(function () {
       render();
-      if (okCount === items.length) {
+      var batchTargetSkipped = (parseInt(els.targetKB.value, 10) || 0) > 0 && items.length > 1;
+      if (okCount === items.length && batchTargetSkipped) {
+        setStatusKey("targetBatchNote", {}, "warn");
+      } else if (okCount === items.length) {
         setStatusKey("statusAllDone", { n: okCount }, "ok");
       } else {
         setStatusKey("statusPartial", { ok: okCount, n: items.length }, "warn");
@@ -932,7 +1286,7 @@
       setTimeout(function () {
         var a = document.createElement("a");
         a.href = item.processed.url;
-        a.download = baseName(item.file.name) + "-orange." + item.processed.ext;
+        a.download = buildDownloadName(item.file.name, item.processed.presetName, item.processed.width, item.processed.height, item.processed.ext, item.processed.targetKB);
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -969,6 +1323,73 @@
     document.addEventListener(ev, function (e) { e.preventDefault(); });
   });
 
+  function updateFitUI() {
+    els.fitFieldset.hidden = selectedPreset.name === "original";
+    els.bgColorRow.hidden = fitMode !== "pad";
+    Array.prototype.forEach.call(els.fitGrid.querySelectorAll(".fit-mode"), function (b) {
+      var active = b.getAttribute("data-fit") === fitMode;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-checked", active ? "true" : "false");
+    });
+  }
+  els.fitGrid.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".fit-mode") : null;
+    if (!btn) return;
+    fitMode = btn.getAttribute("data-fit");
+    updateFitUI();
+    saveSettings();
+  });
+  els.bgColor.addEventListener("input", saveSettings);
+  els.rotateAllBtn.addEventListener("click", function () {
+    items.forEach(function (item) { item.rotation = (item.rotation + 90) % 360; clearProcessed(item); });
+    render();
+  });
+  els.flipAllBtn.addEventListener("click", function () {
+    items.forEach(function (item) { item.flip = !item.flip; clearProcessed(item); });
+    render();
+  });
+  els.targetKB.addEventListener("input", saveSettings);
+  Array.prototype.forEach.call(document.querySelectorAll(".target-chip"), function (chip) {
+    chip.addEventListener("click", function () {
+      var v = parseInt(chip.getAttribute("data-target-kb"), 10) || 0;
+      els.targetKB.value = v ? String(v) : "";
+      saveSettings();
+    });
+  });
+  // 剪贴板粘贴添加图片（截图后 Ctrl+V / ⌘V）
+  document.addEventListener("paste", function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (!e.clipboardData) return;
+    var files = [];
+    var list = e.clipboardData.files;
+    if (list && list.length) {
+      files = Array.prototype.slice.call(list).filter(function (f) { return f.type && f.type.indexOf("image/") === 0; });
+    }
+    if (!files.length && e.clipboardData.items) {
+      Array.prototype.forEach.call(e.clipboardData.items, function (it) {
+        if (it.kind === "file" && it.type && it.type.indexOf("image/") === 0) {
+          var f = it.getAsFile();
+          if (f) files.push(f);
+        }
+      });
+    }
+    if (!files.length) return;
+    e.preventDefault();
+    var stamp = new Date();
+    var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+    var named = files.map(function (f, i) {
+      if (f.name && f.name !== "image.png") return f;
+      var ext = extForMime(f.type);
+      var name = "pasted-" + stamp.getFullYear() + pad2(stamp.getMonth() + 1) + pad2(stamp.getDate()) +
+        "-" + pad2(stamp.getHours()) + pad2(stamp.getMinutes()) + pad2(stamp.getSeconds()) +
+        (files.length > 1 ? "-" + (i + 1) : "") + "." + ext;
+      try { return new File([f], name, { type: f.type }); } catch (err) { return f; }
+    });
+    addFiles(named);
+    scrollToEl(els.processPanel);
+  });
+
   els.presetGrid.addEventListener("click", function (e) {
     var btn = e.target.closest ? e.target.closest(".preset") : null;
     if (!btn) return;
@@ -983,6 +1404,7 @@
       h: parseInt(btn.getAttribute("data-h"), 10) || 0
     };
     els.customSize.hidden = selectedPreset.name !== "custom";
+    updateFitUI();
     if (!applyingScenario) markScenario("");
     saveSettings();
   });
@@ -1085,7 +1507,10 @@
       watermarkPos: els.watermarkPos.value,
       watermarkOpacity: els.watermarkOpacity.value,
       customW: els.customW.value,
-      customH: els.customH.value
+      customH: els.customH.value,
+      fitMode: fitMode,
+      bgColor: els.bgColor.value,
+      targetKB: els.targetKB.value
     });
   }
   function clickPreset(name) {
@@ -1105,6 +1530,10 @@
     }
     if (s.customW) els.customW.value = s.customW;
     if (s.customH) els.customH.value = s.customH;
+    if (s.fitMode === "crop" || s.fitMode === "pad" || s.fitMode === "blur") fitMode = s.fitMode;
+    if (typeof s.bgColor === "string" && /^#[0-9a-fA-F]{6}$/.test(s.bgColor)) els.bgColor.value = s.bgColor;
+    if (typeof s.targetKB === "string" || typeof s.targetKB === "number") els.targetKB.value = s.targetKB;
+    updateFitUI();
     applyingScenario = true;
     if (s.preset) clickPreset(s.preset);
     applyingScenario = false;
@@ -1172,7 +1601,7 @@
     els.qualityOut.textContent = q + "%";
     var descKey = q >= 90 ? "qualityDescClear" : (q >= 75 ? "qualityDescBalanced" : "qualityDescSmall");
     els.qualityDesc.textContent = t(descKey);
-    var tiers = document.querySelectorAll(".tier");
+    var tiers = document.querySelectorAll(".quality-tiers .tier");
     Array.prototype.forEach.call(tiers, function (btn) {
       var active = parseInt(btn.getAttribute("data-quality"), 10) === q;
       btn.classList.toggle("is-active", active);
@@ -1269,7 +1698,7 @@
         ["pro-templates", "更多平台模板", "公众号封面、朋友圈、电商主图、证件照尺寸等；有人点名要哪个先做哪个"],
         ["pro-logo", "图片 / Logo 水印与批量改名", "验证信号：商家或博主主动询问"],
         ["pro-presets", "常用预设保存与历史记录", "验证信号：回访用户变多、有人提重复设置麻烦"],
-        ["pro-target-size", "目标大小压缩（如压到 200KB 以内）", "验证信号：报名、证件上传场景用户主动询问"],
+        ["pro-target-size", "批量目标大小压缩（单张已免费上线 v1.1）", "单张压到指定 KB 已免费；Pro 卖多张批量。验证信号：有人问能不能一次压多张到 200KB"],
         ["pro-validate-price", "验证测试价 ¥9.9/月、¥69/年", "看爱发电档位点击与实际赞助数据，再调整定价"],
         ["pro-softlock", "落地 Pro 软锁发放方式", "爱发电赞助者专属内容发兑换码/Pro 离线包，本地激活；不承诺无法破解，靠便利与支持意愿转化"]
       ] },
@@ -1294,6 +1723,7 @@
         ["week1-publish", "第 1 周 · 上线（12-31～01-06）：发布到 GitHub 并开通 Pages 在线页面", "公开仓库 orange-image-toolbox；验收：在线链接能打开、能处理图片"],
         ["week1-readme", "第 1 周 · 上线（12-31～01-06）：仓库 About / Topics / Website 与 README 在线地址补齐"],
         ["week1-mobile", "第 1 周 · 上线（12-31～01-06）：橙先生用手机完整实测一遍", "选图 → 发小红书场景 → 下载；再切换一次语言确认无误"],
+        ["week1-v11", "第 1 周 · 上线（12-31～01-06）：v1.1 竞品对标小功能发布", "粘贴添加、旋转/翻转、适配三选一（裁剪/留白/模糊）、单张目标大小、对比滑杆、EXIF 隐私说明、文件名规则；发布后手机实测一遍"],
         ["week12-video-a", "第 1 周 · 上线（12-31～01-06）：发布首批 2 条演示内容", "小红书 3:4 适配、图片压缩；文案用 docs/monetization-copy.md"],
         ["week12-video-b", "第 2 周 · 推广与反馈（01-07～01-13）：再发 3 条演示内容", "抖音 9:16、水印防搬运、格式转换；看哪类收藏/播放最高"],
         ["week12-community", "第 2 周 · 推广与反馈（01-07～01-13）：社区发介绍帖 + 提交站长平台", "知乎/博客园/CSDN 选一发帖；提交百度/必应站长平台"],
@@ -1565,7 +1995,7 @@
     var card = e.target.closest ? e.target.closest(".scenario") : null;
     if (card) applyScenario(card.getAttribute("data-scenario"));
   });
-  Array.prototype.forEach.call(document.querySelectorAll(".tier"), function (btn) {
+  Array.prototype.forEach.call(document.querySelectorAll(".quality-tiers .tier"), function (btn) {
     btn.addEventListener("click", function () {
       els.qualityRange.value = btn.getAttribute("data-quality");
       updateQualityUI();
@@ -1600,6 +2030,7 @@
 
   initTabs();
   restoreSettings();
+  updateFitUI();
   initSupportLinks();
   renderOwner();
   applyLanguage(detectLanguage(), false);
