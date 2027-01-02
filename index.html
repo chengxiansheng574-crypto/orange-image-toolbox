@@ -54,6 +54,7 @@
     <nav class="main-tabs" aria-label="工具箱导航">
       <div class="tabs" role="tablist" aria-label="选择页面">
         <button type="button" class="tab is-active" id="tabImage" data-i18n="tabImage" role="tab" aria-selected="true" aria-controls="viewImage" data-view="image">🖼️ 图片工具</button>
+        <button type="button" class="tab" id="tabText" data-i18n="tabText" role="tab" aria-selected="false" aria-controls="viewText" data-view="text">🧾 文字/金额</button>
         <button type="button" class="tab" id="tabRoadmap" data-i18n="tabRoadmap" role="tab" aria-selected="false" aria-controls="viewRoadmap" data-view="roadmap">🧭 工具箱规划</button>
         <button type="button" class="tab" id="tabOwner" data-i18n="tabOwner" role="tab" aria-selected="false" aria-controls="viewOwner" data-view="owner" hidden>🍊 站长中心</button>
       </div>
@@ -253,6 +254,7 @@
         <div class="batch-actions">
           <button id="processAllBtn" class="btn btn-primary btn-main" type="button" disabled>▶ 开始处理</button>
           <button id="downloadAllBtn" class="btn btn-outline btn-main" type="button" disabled>⬇ 下载全部</button>
+          <button id="downloadPdfBtn" class="btn btn-outline btn-main" type="button" disabled data-i18n="pdfBtn">📄 合成 PDF 下载</button>
           <button id="clearBtn" data-i18n="rebatch" class="btn btn-ghost" type="button" disabled>再来一批（清空重选）</button>
         </div>
       </div>
@@ -327,6 +329,33 @@
     </section>
 
     </div><!-- /viewImage -->
+
+    
+    <section id="viewText" class="view" role="tabpanel" aria-labelledby="tabText" hidden>
+      <div class="hero">
+        <h1 data-i18n="textTitle">文字 / 金额小工具</h1>
+        <p class="hero-sub" data-i18n="textSub">金额大写、名单去重、字数统计，全在本机浏览器里算，不上传。</p>
+      </div>
+      <section class="panel" aria-labelledby="moneyTitle">
+        <h2 id="moneyTitle" data-i18n="moneyTitle">🧾 金额大写（写合同、报销用）</h2>
+        <label for="moneyInput" data-i18n="moneyLabel">输入金额（元，可带小数）</label>
+        <input id="moneyInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 12345.67">
+        <p id="moneyOut" class="money-out" aria-live="polite"></p>
+        <button type="button" id="moneyCopyBtn" class="btn btn-outline btn-small" data-i18n="copyBtn">📋 复制大写金额</button>
+      </section>
+      <section class="panel" aria-labelledby="dedupeTitle">
+        <h2 id="dedupeTitle" data-i18n="dedupeTitle">✍️ 名单去重 + 字数统计</h2>
+        <label for="textInput" data-i18n="textLabel">把名单或文字粘贴进来（一行一个）</label>
+        <textarea id="textInput" rows="8" data-i18n-placeholder="textPlaceholder" placeholder="张三&#10;李四&#10;张三"></textarea>
+        <p id="textStats" class="hint" aria-live="polite"></p>
+        <div class="transform-row">
+          <button type="button" id="dedupeBtn" class="btn btn-primary" data-i18n="dedupeBtn">去重（保留首次出现）</button>
+          <button type="button" id="textCopyBtn" class="btn btn-outline" data-i18n="copyBtn2">📋 复制结果</button>
+        </div>
+        <label for="textOutput" data-i18n="textOutLabel">处理结果</label>
+        <textarea id="textOutput" rows="8" readonly></textarea>
+      </section>
+    </section>
 
     <section id="viewRoadmap" class="view" role="tabpanel" aria-labelledby="tabRoadmap" hidden>
       <div class="hero">

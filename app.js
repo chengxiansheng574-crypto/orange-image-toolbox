@@ -61,7 +61,8 @@
     bgColor: document.getElementById("bgColor"),
     rotateAllBtn: document.getElementById("rotateAllBtn"),
     flipAllBtn: document.getElementById("flipAllBtn"),
-    targetKB: document.getElementById("targetKB")
+    targetKB: document.getElementById("targetKB"),
+    downloadPdfBtn: document.getElementById("downloadPdfBtn")
   };
 
   /*I18N_START*/
@@ -652,6 +653,54 @@
     faq5A:"En el paso 2 escribe 200 en tamaño objetivo, elige JPG y procesa esa imagen. La calidad se ajusta sola para caber en 200KB; si el original es demasiado grande, te diremos el mínimo posible para reintentar con dimensiones menores."
   }
   };
+
+  /* 2027-01-02 新增功能文案（图片转PDF / 文字金额），借鉴 Stirling-PDF、OmniTools、IT-Tools 的功能思路自研实现 */
+  var I18N_EXTRA = {
+    "zh-CN": { tabText:"🧾 文字/金额", pdfBtn:"📄 合成 PDF 下载", pdfBtnN:"📄 合成 PDF（{n} 页）",
+      statusPdfMaking:"📄 正在把 {n} 张图片合成一个 PDF（本机生成，不上传）…", statusPdfDone:"✅ PDF 已生成并开始下载，共 {n} 页。", statusPdfFailed:"⚠️ PDF 生成失败，请先点「开始处理」再重试，或逐张下载。",
+      textTitle:"文字 / 金额小工具", textSub:"金额大写、名单去重、字数统计，全在本机浏览器里算，不上传。",
+      moneyTitle:"🧾 金额大写（写合同、报销用）", moneyLabel:"输入金额（元，可带小数）", copyBtn:"📋 复制大写金额", copyBtn2:"📋 复制结果",
+      moneyEmpty:"输入金额后这里显示大写。", moneyInvalid:"金额不对：请输入 0 到 999999999999.99 之间的数字。",
+      dedupeTitle:"✍️ 名单去重 + 字数统计", textLabel:"把名单或文字粘贴进来（一行一个）", textPlaceholder:"张三\n李四\n张三",
+      dedupeBtn:"去重（保留首次出现）", textOutLabel:"处理结果",
+      textStats:"共 {chars} 字 · {lines} 行 · 不重复 {uniq} 行", copied:"✅ 已复制。" },
+    "zh-TW": { tabText:"🧾 文字/金額", pdfBtn:"📄 合成 PDF 下載", pdfBtnN:"📄 合成 PDF（{n} 頁）",
+      statusPdfMaking:"📄 正在把 {n} 張圖片合成一個 PDF（本機生成，不上傳）…", statusPdfDone:"✅ PDF 已生成並開始下載，共 {n} 頁。", statusPdfFailed:"⚠️ PDF 生成失敗，請先點「開始處理」再重試，或逐張下載。",
+      textTitle:"文字 / 金額小工具", textSub:"金額大寫、名單去重、字數統計，全在本機瀏覽器裡算，不上傳。",
+      moneyTitle:"🧾 金額大寫（寫合約、報銷用）", moneyLabel:"輸入金額（元，可帶小數）", copyBtn:"📋 複製大寫金額", copyBtn2:"📋 複製結果",
+      moneyEmpty:"輸入金額後這裡顯示大寫。", moneyInvalid:"金額不對：請輸入 0 到 999999999999.99 之間的數字。",
+      dedupeTitle:"✍️ 名單去重 + 字數統計", textLabel:"把名單或文字貼上進來（一行一個）", textPlaceholder:"張三\n李四\n張三",
+      dedupeBtn:"去重（保留首次出現）", textOutLabel:"處理結果",
+      textStats:"共 {chars} 字 · {lines} 行 · 不重複 {uniq} 行", copied:"✅ 已複製。" },
+    "en": { tabText:"🧾 Text/Money", pdfBtn:"📄 Download as PDF", pdfBtnN:"📄 PDF ({n} pages)",
+      statusPdfMaking:"📄 Building a PDF from {n} image(s) on this device…", statusPdfDone:"✅ PDF ready, downloading ({n} pages).", statusPdfFailed:"⚠️ PDF failed. Process the images first, or download them one by one.",
+      textTitle:"Text / Money tools", textSub:"Chinese amount in words, list dedupe and character count — all on this device, nothing uploaded.",
+      moneyTitle:"🧾 Amount in Chinese words (contracts, expenses)", moneyLabel:"Amount (yuan, decimals ok)", copyBtn:"📋 Copy result", copyBtn2:"📋 Copy result",
+      moneyEmpty:"Type an amount to see it in Chinese words.", moneyInvalid:"Enter a number between 0 and 999999999999.99.",
+      dedupeTitle:"✍️ List dedupe + character count", textLabel:"Paste your list or text (one per line)", textPlaceholder:"Alice\nBob\nAlice",
+      dedupeBtn:"Remove duplicates (keep first)", textOutLabel:"Result",
+      textStats:"{chars} chars · {lines} lines · {uniq} unique", copied:"✅ Copied." },
+    "ja": { tabText:"🧾 テキスト/金額", pdfBtn:"📄 PDFで保存", pdfBtnN:"📄 PDF（{n}ページ）",
+      statusPdfMaking:"📄 {n}枚をPDFにまとめています（端末内で生成）…", statusPdfDone:"✅ PDFを作成しました（{n}ページ）。", statusPdfFailed:"⚠️ PDF作成に失敗しました。先に処理するか、1枚ずつ保存してください。",
+      textTitle:"テキスト / 金額ツール", textSub:"金額の大写（中国語）、リスト重複削除、文字数カウント。すべて端末内で処理します。",
+      moneyTitle:"🧾 金額大写（契約・経費精算用）", moneyLabel:"金額（元、小数可）", copyBtn:"📋 コピー", copyBtn2:"📋 コピー",
+      moneyEmpty:"金額を入力すると大写が表示されます。", moneyInvalid:"0〜999999999999.99の数字を入力してください。",
+      dedupeTitle:"✍️ リスト重複削除 + 文字数", textLabel:"リストやテキストを貼り付け（1行に1つ）", textPlaceholder:"田中\n佐藤\n田中",
+      dedupeBtn:"重複を削除（最初を残す）", textOutLabel:"結果",
+      textStats:"{chars}文字 · {lines}行 · 重複なし{uniq}行", copied:"✅ コピーしました。" },
+    "es": { tabText:"🧾 Texto/Dinero", pdfBtn:"📄 Descargar PDF", pdfBtnN:"📄 PDF ({n} págs.)",
+      statusPdfMaking:"📄 Creando un PDF con {n} imagen(es) en este dispositivo…", statusPdfDone:"✅ PDF listo ({n} páginas).", statusPdfFailed:"⚠️ No se pudo crear el PDF. Procesa primero o descarga una a una.",
+      textTitle:"Herramientas de texto / dinero", textSub:"Importe en letras chinas, quitar duplicados y contar caracteres, todo en tu dispositivo.",
+      moneyTitle:"🧾 Importe en letras chinas (contratos, gastos)", moneyLabel:"Importe (yuanes, decimales ok)", copyBtn:"📋 Copiar", copyBtn2:"📋 Copiar",
+      moneyEmpty:"Escribe un importe para verlo en letras.", moneyInvalid:"Escribe un número entre 0 y 999999999999.99.",
+      dedupeTitle:"✍️ Quitar duplicados + contar caracteres", textLabel:"Pega tu lista o texto (uno por línea)", textPlaceholder:"Ana\nLuis\nAna",
+      dedupeBtn:"Quitar duplicados (conservar el primero)", textOutLabel:"Resultado",
+      textStats:"{chars} caracteres · {lines} líneas · {uniq} únicas", copied:"✅ Copiado." }
+  };
+  Object.keys(I18N_EXTRA).forEach(function (lang) {
+    if (!I18N[lang]) I18N[lang] = {};
+    Object.keys(I18N_EXTRA[lang]).forEach(function (k) { I18N[lang][k] = I18N_EXTRA[lang][k]; });
+  });
   var currentLang = "zh-CN";
   function t(key, params) {
     var dict = I18N[currentLang] || I18N["zh-CN"];
@@ -800,6 +849,108 @@
     return step();
   }
 
+
+  /* ---------- 2027-01-02 新增：金额大写 / 名单去重 / 图片合成PDF（自研实现，借鉴开源工具站功能思路） ---------- */
+  function amountToChinese(input) {
+    var n = Number(input);
+    if (!isFinite(n) || n < 0 || n > 999999999999.99) return "";
+    var digits = "零壹贰叁肆伍陆柒捌玖";
+    var units = ["", "拾", "佰", "仟"];
+    var bigUnits = ["", "万", "亿"];
+    var cents = Math.round(n * 100);
+    var intPart = Math.floor(cents / 100), jiao = Math.floor((cents % 100) / 10), fen = cents % 10;
+    function section(num) {
+      var s = "", zero = false;
+      for (var i = 3; i >= 0; i--) {
+        var d = Math.floor(num / Math.pow(10, i)) % 10;
+        if (d === 0) { zero = true; }
+        else {
+          if (zero && s) s += "零";
+          zero = false;
+          s += digits[d] + units[i];
+        }
+      }
+      return s;
+    }
+    var intStr = "";
+    if (intPart === 0) intStr = "零";
+    else {
+      var parts = [];
+      var tmp = intPart;
+      while (tmp > 0) { parts.push(tmp % 10000); tmp = Math.floor(tmp / 10000); }
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var sec = section(parts[i]);
+        if (sec) {
+          if (intStr && parts[i] < 1000) intStr += "零";
+          intStr += sec + bigUnits[i];
+        } else if (intStr && i > 0) {
+          intStr += "零";
+        }
+      }
+      intStr = intStr.replace(/零+$/, "");
+    }
+    var out = intStr + "元";
+    if (jiao === 0 && fen === 0) out += "整";
+    else {
+      if (jiao > 0) out += digits[jiao] + "角";
+      else if (intPart > 0) out += "零";
+      if (fen > 0) out += digits[fen] + "分";
+    }
+    return out;
+  }
+  function dedupeLines(text) {
+    var seen = {}, out = [];
+    String(text || "").split(/\r?\n/).forEach(function (line) {
+      var key = line.trim();
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      out.push(key);
+    });
+    return out;
+  }
+  /* pages: [{data:Uint8Array(JPEG), w, h}] -> PDF bytes（A4，一图一页，居中适配，横图用横版A4） */
+  function buildPdfFromJpegs(pages) {
+    if (!pages || !pages.length) throw new Error("pdf-empty");
+    var enc = new TextEncoder();
+    var chunks = [], offsets = [], pos = 0;
+    function push(bytes) { chunks.push(bytes); pos += bytes.length; }
+    function pushStr(s) { push(enc.encode(s)); }
+    function objStart(id) { offsets[id] = pos; pushStr(id + " 0 obj\n"); }
+    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    var pageIds = [], contentIds = [], imageIds = [];
+    var nextId = 3;
+    pages.forEach(function () { pageIds.push(nextId++); contentIds.push(nextId++); imageIds.push(nextId++); });
+    objStart(1); pushStr("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    objStart(2); pushStr("<< /Type /Pages /Kids [" + pageIds.map(function (i) { return i + " 0 R"; }).join(" ") + "] /Count " + pages.length + " >>\nendobj\n");
+    pages.forEach(function (p, idx) {
+      var landscape = p.w > p.h;
+      var pw = landscape ? 842 : 595, ph = landscape ? 595 : 842, margin = 36;
+      var scale = Math.min((pw - margin * 2) / p.w, (ph - margin * 2) / p.h);
+      var dw = Math.round(p.w * scale * 100) / 100, dh = Math.round(p.h * scale * 100) / 100;
+      var dx = Math.round((pw - dw) / 2 * 100) / 100, dy = Math.round((ph - dh) / 2 * 100) / 100;
+      objStart(pageIds[idx]);
+      pushStr("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pw + " " + ph + "] /Resources << /XObject << /Im" + idx + " " + imageIds[idx] + " 0 R >> >> /Contents " + contentIds[idx] + " 0 R >>\nendobj\n");
+      var content = "q\n" + dw + " 0 0 " + dh + " " + dx + " " + dy + " cm\n/Im" + idx + " Do\nQ\n";
+      objStart(contentIds[idx]);
+      pushStr("<< /Length " + content.length + " >>\nstream\n" + content + "endstream\nendobj\n");
+      objStart(imageIds[idx]);
+      pushStr("<< /Type /XObject /Subtype /Image /Width " + p.w + " /Height " + p.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + p.data.length + " >>\nstream\n");
+      push(p.data);
+      pushStr("\nendstream\nendobj\n");
+    });
+    var xrefPos = pos, total = nextId;
+    var xref = "xref\n0 " + total + "\n0000000000 65535 f \n";
+    for (var i = 1; i < total; i++) {
+      var off = String(offsets[i] || 0);
+      while (off.length < 10) off = "0" + off;
+      xref += off + " 00000 n \n";
+    }
+    pushStr(xref + "trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n");
+    var out = new Uint8Array(pos), at = 0;
+    chunks.forEach(function (c) { out.set(c, at); at += c.length; });
+    return out;
+  }
+
   /* ZIP_STORE_START：纯前端 ZIP 生成（store 不压缩、无外部库、不上传），可被脚本抽取单测。
      entries: [{name, data:Uint8Array}] -> Uint8Array（完整 .zip 字节） */
   var CRC32_TABLE = null;
@@ -917,7 +1068,7 @@
   /* ZIP_STORE_END */
 
   if (typeof window !== "undefined") {
-    window.__orangeToolboxTest = { orientedSize: orientedSize, fitRects: fitRects, buildDownloadName: buildDownloadName, findQualityForTarget: findQualityForTarget, crc32: crc32, dedupeZipEntryNames: dedupeZipEntryNames, buildZipStore: buildZipStore };
+    window.__orangeToolboxTest = { orientedSize: orientedSize, fitRects: fitRects, buildDownloadName: buildDownloadName, findQualityForTarget: findQualityForTarget, crc32: crc32, dedupeZipEntryNames: dedupeZipEntryNames, buildZipStore: buildZipStore, amountToChinese: amountToChinese, dedupeLines: dedupeLines, buildPdfFromJpegs: buildPdfFromJpegs };
   }
 
   // 检测浏览器是否支持导出 WebP
@@ -1000,6 +1151,7 @@
     els.processAllBtn.disabled = !has;
     els.clearBtn.disabled = !has;
     els.downloadAllBtn.disabled = !doneCount;
+    if (els.downloadPdfBtn) { els.downloadPdfBtn.disabled = !has; els.downloadPdfBtn.textContent = has ? t("pdfBtnN", { n: items.length }) : t("pdfBtn"); }
     // 渐进展示：没选图片前不堆设置；选了图才展开第 2、3 步
     els.settingsPanel.hidden = !(has || settingsRevealed);
     els.processPanel.hidden = !has;
@@ -1497,6 +1649,101 @@
     });
   }
 
+
+  /* ---------- 图片合成 PDF（处理过的用处理结果，没处理的用原图） ---------- */
+  var pdfMaking = false;
+  function blobToJpegPage(blob) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxSide = 2480, scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+          var canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          canvas.toBlob(function (jpg) {
+            if (!jpg) { reject(new Error("jpeg-failed")); return; }
+            blobToBytes(jpg).then(function (data) { resolve({ data: data, w: w, h: h }); }, reject);
+          }, "image/jpeg", 0.88);
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("img-load-failed")); };
+      img.src = url;
+    });
+  }
+  function downloadPdf() {
+    if (!items.length || pdfMaking) return;
+    pdfMaking = true;
+    if (els.downloadPdfBtn) els.downloadPdfBtn.disabled = true;
+    setStatusKey("statusPdfMaking", { n: items.length }, "ok");
+    var chain = Promise.resolve(), pages = [];
+    items.forEach(function (item) {
+      chain = chain.then(function () {
+        return blobToJpegPage(item.processed ? item.processed.blob : item.file).then(function (p) { pages.push(p); });
+      });
+    });
+    chain.then(function () {
+      var bytes = buildPdfFromJpegs(pages);
+      var url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      triggerDownload(url, zipDownloadName().replace(/\.zip$/, ".pdf").replace("images", "pdf"));
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      setStatusKey("statusPdfDone", { n: pages.length }, "ok");
+    }).catch(function () {
+      setStatusKey("statusPdfFailed", {}, "warn");
+    }).then(function () { pdfMaking = false; render(); });
+  }
+  if (els.downloadPdfBtn) els.downloadPdfBtn.addEventListener("click", downloadPdf);
+
+  /* ---------- 文字/金额小工具 ---------- */
+  function copyText(text, btn) {
+    function done() { if (btn) { var old = btn.textContent; btn.textContent = t("copied"); setTimeout(function () { btn.textContent = old; }, 1500); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {});
+    }
+  }
+  function initTextTools() {
+    var moneyInput = document.getElementById("moneyInput");
+    var moneyOut = document.getElementById("moneyOut");
+    var moneyCopyBtn = document.getElementById("moneyCopyBtn");
+    var textInput = document.getElementById("textInput");
+    var textOutput = document.getElementById("textOutput");
+    var textStats = document.getElementById("textStats");
+    var dedupeBtn = document.getElementById("dedupeBtn");
+    var textCopyBtn = document.getElementById("textCopyBtn");
+    if (!moneyInput || !textInput) return;
+    function updateMoney() {
+      var v = moneyInput.value.trim();
+      if (!v) { moneyOut.textContent = t("moneyEmpty"); return; }
+      var out = amountToChinese(v);
+      moneyOut.textContent = out || t("moneyInvalid");
+    }
+    function updateStats() {
+      var text = textInput.value;
+      var lines = text.split(/\r?\n/).filter(function (l) { return l.trim(); });
+      textStats.textContent = t("textStats", { chars: text.replace(/\s/g, "").length, lines: lines.length, uniq: dedupeLines(text).length });
+    }
+    moneyInput.addEventListener("input", updateMoney);
+    textInput.addEventListener("input", updateStats);
+    dedupeBtn.addEventListener("click", function () {
+      textOutput.value = dedupeLines(textInput.value).join("\n");
+      updateStats();
+    });
+    moneyCopyBtn.addEventListener("click", function () {
+      var out = amountToChinese(moneyInput.value.trim());
+      if (out) copyText(out, moneyCopyBtn);
+    });
+    textCopyBtn.addEventListener("click", function () {
+      if (textOutput.value) copyText(textOutput.value, textCopyBtn);
+    });
+    updateMoney(); updateStats();
+    window.__orangeRefreshTextTools = function () { updateMoney(); updateStats(); };
+  }
+
   /* ---------- 事件绑定 ---------- */
   els.dropZone.addEventListener("click", function () { els.fileInput.click(); });
   els.dropZone.addEventListener("keydown", function (e) {
@@ -1815,7 +2062,7 @@
   /* ---------- 顶部导航 ---------- */
   function activateView(name) {
     currentView = name;
-    var map = { image: ["tabImage", "viewImage"], roadmap: ["tabRoadmap", "viewRoadmap"], owner: ["tabOwner", "viewOwner"] };
+    var map = { image: ["tabImage", "viewImage"], text: ["tabText", "viewText"], roadmap: ["tabRoadmap", "viewRoadmap"], owner: ["tabOwner", "viewOwner"] };
     Object.keys(map).forEach(function (key) {
       var tab = document.getElementById(map[key][0]);
       var view = document.getElementById(map[key][1]);
@@ -2232,6 +2479,7 @@
 
 
   initTabs();
+  initTextTools();
   restoreSettings();
   updateFitUI();
   initSupportLinks();
