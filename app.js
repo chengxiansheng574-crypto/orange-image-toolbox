@@ -105,7 +105,7 @@
     watermarkPosLabel:"水印位置", posBR:"右下角", posBL:"左下角", posTR:"右上角", posTL:"左上角", posCenter:"正中间", opacityLabel:"水印透明度",
     step3Title:"<span class='step'>3</span> 处理并下载", processBtn:"▶ 开始处理", processBtnN:"▶ 开始处理（{n} 张）",
     downloadBtn:"⬇ 下载全部", downloadBtnN:"⬇ 下载全部（{n} 张）", rebatch:"再来一批（清空重选）",
-    downloadHint:"说明：「下载全部」会逐张触发下载，如被浏览器拦截，请允许本站下载多个文件，或逐张下载。",
+    downloadHint:"说明：多张处理好后点「下载全部」，第一次会免费体验 ZIP 打包、把多张装进一个 ZIP 文件下载；之后 ZIP 打包是 Pro 功能（即将推出），会改回逐张免费下载，如被浏览器拦截请允许本站下载多个文件，或逐张下载。打包在本机浏览器完成，不上传。只处理好 1 张时直接下载这张，不消耗体验。",
     emptyState:"👆 还没有图片。先回到第 1 步，点一下选几张图片，这里就会显示处理前后的大小对比。",
     undoText:"已移除一张图片。", undoBtn:"恢复这张",
     faqTitle:"常见问题",
@@ -125,7 +125,7 @@
     footerMain:"<strong>橙子工具箱</strong> · 图片仅在本机浏览器处理，不上传服务器，不收集你的图片。",
     footerSub:"免费使用。处理结果请自行检查后再发布；平台尺寸规则以各平台最新说明为准。",
     footerBefore:"如果这个工具帮到了你，欢迎", footerSponsor:"支持作者", footerOr:"或", footerPro:"了解 Pro 版",
-    successSupportText:"🎉 处理好了！这个工具免费且不上传图片。如果帮到了你，欢迎请作者喝杯奶茶，支持工具箱继续做下去。", successSupportLink:"☕ 支持作者", pricingTitle:"免费版 vs Pro 版", pricingSub:"核心功能免费全开，先用得顺手；Pro 是给高频用户的便利升级，正在路上。", freeTitle:"免费版", freePrice:"¥0 · 永久免费", free1:"✅ 图片压缩、裁剪适配（小红书/抖音/头像）", free2:"✅ JPG / PNG / WebP 格式转换", free3:"✅ 文字水印", free4:"✅ 批量处理、逐张下载", free5:"✅ 不上传、无需注册、五种语言", proTitle:"Pro 版", proPrice:"测试价 ¥9.9/月 · ¥69/年", pro1:"⭐ ZIP 打包下载（即将推出）", pro2:"⭐ 更多平台模板（即将推出）", pro3:"⭐ Logo / 图片水印（即将推出）", pro4:"⭐ 批量目标大小压缩，多张一起压到指定 KB（即将推出）", pro5:"⭐ 常用预设保存（即将推出）", proComing:"Pro 即将推出，敬请期待", proBtnGo:"开通 Pro（测试价 ¥9.9/月）", pricingNote:"Pro 还在开发验证中，现在点不会收费。想第一时间用上，可先支持作者或在 GitHub 留言告诉我们你最想要哪个功能。",
+    successSupportText:"🎉 处理好了！这个工具免费且不上传图片。如果帮到了你，欢迎请作者喝杯奶茶，支持工具箱继续做下去。", successSupportLink:"☕ 支持作者", pricingTitle:"免费版 vs Pro 版", pricingSub:"核心功能免费全开，先用得顺手；Pro 是给高频用户的便利升级，正在路上。", freeTitle:"免费版", freePrice:"¥0 · 永久免费", free1:"✅ 图片压缩、裁剪适配（小红书/抖音/头像）", free2:"✅ JPG / PNG / WebP 格式转换", free3:"✅ 文字水印", free4:"✅ 批量处理、逐张下载", free5:"✅ 不上传、无需注册、五种语言", proTitle:"Pro 版", proPrice:"测试价 ¥9.9/月 · ¥69/年", pro1:"⭐ ZIP 打包下载（可免费体验一次，Pro 即将推出）", pro2:"⭐ 更多平台模板（即将推出）", pro3:"⭐ Logo / 图片水印（即将推出）", pro4:"⭐ 批量目标大小压缩，多张一起压到指定 KB（即将推出）", pro5:"⭐ 常用预设保存（即将推出）", proComing:"Pro 即将推出，敬请期待", proBtnGo:"开通 Pro（测试价 ¥9.9/月）", pricingNote:"ZIP 打包现在可免费体验一次，体验后仍可逐张免费下载。Pro 还在开发验证中，现在点不会收费。想第一时间用上，可先支持作者或在 GitHub 留言告诉我们你最想要哪个功能。",
     statusSkipped:"已跳过：{list}", notImage:"{name}（不是图片）",
     statusAdded:"✅ 已添加 {n} 张图片。下一步：确认下面的用途没选错，然后点大按钮「开始处理」。",
     statusClear:"已清空。下一步：选下一批图片，设置还保留着上次的。",
@@ -136,6 +136,9 @@
     statusAllDone:"🎉 全部处理好了（{n} 张）！下一步：点「下载全部」，或逐张点下载。",
     statusPartial:"处理完了：成功 {ok} / {n} 张。没成功的那几张下面写了怎么办，改完再点重新处理。",
     statusDownloading:"正在一张张下载 {n} 张图片…如果浏览器拦住了，请点「允许下载多个文件」，或逐张点下载。",
+    statusZipDownloading:"🎁 正在把 {n} 张打包成一个 ZIP 下载（免费体验这一次）…打包在本机完成，不上传。",
+    statusZipTrialUsed:"⭐ ZIP 打包是 Pro 功能（即将推出），你的免费体验已经用过了。这次先逐张免费下载 {n} 张；如果浏览器拦住了，请点「允许下载多个文件」，或逐张点下载。",
+    statusZipFailed:"ZIP 打包没成功（这次不消耗免费体验），已改成逐张免费下载 {n} 张。如果浏览器拦住了，请允许本站下载多个文件，或逐张点下载。",
     errUnreadable:"这张图片打不开，可能是格式太特殊。下一步：换一张 JPG 或 PNG 再试。",
     errTooBig:"这张图太大了（超过 30 MB），处理会很慢。下一步：先选小一点的图，或耐心等它处理完。",
     errExport:"这张没处理成功。下一步：换一种格式（比如 JPG）再点「重新处理」。",
@@ -219,7 +222,7 @@
     watermarkPosLabel:"浮水印位置", posBR:"右下角", posBL:"左下角", posTR:"右上角", posTL:"左上角", posCenter:"正中間", opacityLabel:"浮水印透明度",
     step3Title:"<span class='step'>3</span> 處理並下載", processBtn:"▶ 開始處理", processBtnN:"▶ 開始處理（{n} 張）",
     downloadBtn:"⬇ 下載全部", downloadBtnN:"⬇ 下載全部（{n} 張）", rebatch:"再來一批（清空重選）",
-    downloadHint:"說明：「下載全部」會逐張觸發下載，如被瀏覽器攔截，請允許本站下載多個檔案，或逐張下載。",
+    downloadHint:"說明：多張處理好後點「下載全部」，第一次會免費體驗 ZIP 打包、把多張裝進一個 ZIP 檔案下載；之後 ZIP 打包是 Pro 功能（即將推出），會改回逐張免費下載，如被瀏覽器攔截請允許本站下載多個檔案，或逐張下載。打包在本機瀏覽器完成，不上傳。只處理好 1 張時直接下載這張，不消耗體驗。",
     emptyState:"👆 還沒有圖片。先回到第 1 步，點一下選幾張圖片，這裡就會顯示處理前後的大小對比。",
     undoText:"已移除一張圖片。", undoBtn:"恢復這張",
     faqTitle:"常見問題",
@@ -239,7 +242,7 @@
     footerMain:"<strong>橙子工具箱</strong> · 圖片僅在本機瀏覽器處理，不上傳伺服器，不收集你的圖片。",
     footerSub:"免費使用。處理結果請自行檢查後再發布；平台尺寸規則以各平台最新說明為準。",
     footerBefore:"如果這個工具幫到了你，歡迎", footerSponsor:"支持作者", footerOr:"或", footerPro:"了解 Pro 版",
-    successSupportText:"🎉 處理好了！這個工具免費且不上傳圖片。如果幫到了你，歡迎請作者喝杯奶茶，支持工具箱繼續做下去。", successSupportLink:"☕ 支持作者", pricingTitle:"免費版 vs Pro 版", pricingSub:"核心功能免費全開，先用得順手；Pro 是給高頻用戶的便利升級，正在路上。", freeTitle:"免費版", freePrice:"¥0 · 永久免費", free1:"✅ 圖片壓縮、裁剪適配（小紅書/抖音/頭像）", free2:"✅ JPG / PNG / WebP 格式轉換", free3:"✅ 文字浮水印", free4:"✅ 批次處理、逐張下載", free5:"✅ 不上傳、免註冊、五種語言", proTitle:"Pro 版", proPrice:"測試價 ¥9.9/月 · ¥69/年", pro1:"⭐ ZIP 打包下載（即將推出）", pro2:"⭐ 更多平台模板（即將推出）", pro3:"⭐ Logo / 圖片浮水印（即將推出）", pro4:"⭐ 批次目標大小壓縮，多張一起壓到指定 KB（即將推出）", pro5:"⭐ 常用預設保存（即將推出）", proComing:"Pro 即將推出，敬請期待", proBtnGo:"開通 Pro（測試價 ¥9.9/月）", pricingNote:"Pro 還在開發驗證中，現在點不會收費。想第一時間用上，可先支持作者或在 GitHub 留言告訴我們你最想要哪個功能。",
+    successSupportText:"🎉 處理好了！這個工具免費且不上傳圖片。如果幫到了你，歡迎請作者喝杯奶茶，支持工具箱繼續做下去。", successSupportLink:"☕ 支持作者", pricingTitle:"免費版 vs Pro 版", pricingSub:"核心功能免費全開，先用得順手；Pro 是給高頻用戶的便利升級，正在路上。", freeTitle:"免費版", freePrice:"¥0 · 永久免費", free1:"✅ 圖片壓縮、裁剪適配（小紅書/抖音/頭像）", free2:"✅ JPG / PNG / WebP 格式轉換", free3:"✅ 文字浮水印", free4:"✅ 批次處理、逐張下載", free5:"✅ 不上傳、免註冊、五種語言", proTitle:"Pro 版", proPrice:"測試價 ¥9.9/月 · ¥69/年", pro1:"⭐ ZIP 打包下載（可免費體驗一次，Pro 即將推出）", pro2:"⭐ 更多平台模板（即將推出）", pro3:"⭐ Logo / 圖片浮水印（即將推出）", pro4:"⭐ 批次目標大小壓縮，多張一起壓到指定 KB（即將推出）", pro5:"⭐ 常用預設保存（即將推出）", proComing:"Pro 即將推出，敬請期待", proBtnGo:"開通 Pro（測試價 ¥9.9/月）", pricingNote:"ZIP 打包現在可免費體驗一次，體驗後仍可逐張免費下載。Pro 還在開發驗證中，現在點不會收費。想第一時間用上，可先支持作者或在 GitHub 留言告訴我們你最想要哪個功能。",
     statusSkipped:"已跳過：{list}", notImage:"{name}（不是圖片）",
     statusAdded:"✅ 已加入 {n} 張圖片。下一步：確認下面的用途沒選錯，然後點大按鈕「開始處理」。",
     statusClear:"已清空。下一步：選下一批圖片，設定還保留著上次的。",
@@ -250,6 +253,9 @@
     statusAllDone:"🎉 全部處理好了（{n} 張）！下一步：點「下載全部」，或逐張點下載。",
     statusPartial:"處理完了：成功 {ok} / {n} 張。沒成功的那幾張下面寫了怎麼辦，改完再點重新處理。",
     statusDownloading:"正在一張張下載 {n} 張圖片…如果瀏覽器攔住了，請點「允許下載多個檔案」，或逐張點下載。",
+    statusZipDownloading:"🎁 正在把 {n} 張打包成一個 ZIP 下載（免費體驗這一次）…打包在本機完成，不上傳。",
+    statusZipTrialUsed:"⭐ ZIP 打包是 Pro 功能（即將推出），你的免費體驗已經用過了。這次先逐張免費下載 {n} 張；如果瀏覽器攔住了，請點「允許下載多個檔案」，或逐張點下載。",
+    statusZipFailed:"ZIP 打包沒成功（這次不消耗免費體驗），已改成逐張免費下載 {n} 張。如果瀏覽器攔住了，請允許本站下載多個檔案，或逐張點下載。",
     errUnreadable:"這張圖片打不開，可能是格式太特殊。下一步：換一張 JPG 或 PNG 再試。",
     errTooBig:"這張圖太大了（超過 30 MB），處理會很慢。下一步：先選小一點的圖，或耐心等它處理完。",
     errExport:"這張沒處理成功。下一步：換一種格式（比如 JPG）再點「重新處理」。",
@@ -333,7 +339,7 @@
     watermarkPosLabel:"Watermark position", posBR:"Bottom right", posBL:"Bottom left", posTR:"Top right", posTL:"Top left", posCenter:"Center", opacityLabel:"Watermark opacity",
     step3Title:"<span class='step'>3</span> Process & download", processBtn:"▶ Start processing", processBtnN:"▶ Start processing ({n})",
     downloadBtn:"⬇ Download all", downloadBtnN:"⬇ Download all ({n})", rebatch:"New batch (clear & restart)",
-    downloadHint:"Note: “Download all” downloads files one by one. If your browser blocks it, allow multiple downloads for this site, or download them individually.",
+    downloadHint:"Note: with several processed images, “Download all” packs them into one ZIP file as a one-time free trial the first time. After that, ZIP packing is a Pro feature (coming soon) and downloads fall back to one by one for free — if your browser blocks that, allow multiple downloads for this site, or download them individually. Packing happens in your browser; nothing is uploaded. A single processed image downloads directly and does not use the trial.",
     emptyState:"👆 No images yet. Go back to step 1 and choose a few images — you'll see before/after sizes here.",
     undoText:"Removed one image.", undoBtn:"Undo",
     faqTitle:"FAQ",
@@ -353,7 +359,7 @@
     footerMain:"<strong>Orange Toolbox</strong> · Images are processed only in your browser. Nothing is uploaded or collected.",
     footerSub:"Free to use. Please check results before posting; platform size rules follow each platform's latest guidance.",
     footerBefore:"If this tool helped you, feel free to", footerSponsor:"support the author", footerOr:"or", footerPro:"see the Pro version",
-    successSupportText:"🎉 Done! This tool is free and never uploads your images. If it helped, consider buying the author a milk tea to keep the toolbox growing.", successSupportLink:"☕ Support the author", pricingTitle:"Free vs Pro", pricingSub:"Core features are fully free. Pro is a convenience upgrade for frequent users, on its way.", freeTitle:"Free", freePrice:"¥0 · free forever", free1:"✅ Compress & crop (Xiaohongshu/Douyin/avatar)", free2:"✅ JPG / PNG / WebP conversion", free3:"✅ Text watermark", free4:"✅ Batch processing, download one by one", free5:"✅ No uploads, no sign-up, five languages", proTitle:"Pro", proPrice:"Test price ¥9.9/mo (~US$1.4) · ¥69/yr (~US$9.7)", pro1:"⭐ ZIP batch download (coming soon)", pro2:"⭐ More platform templates (coming soon)", pro3:"⭐ Logo / image watermark (coming soon)", pro4:"⭐ Batch target-size compression for many images (coming soon)", pro5:"⭐ Saved presets (coming soon)", proComing:"Pro is coming soon", proBtnGo:"Get Pro (test price ¥9.9/mo)", pricingNote:"Pro is still being built and validated — nothing is charged now. Final price is shown at checkout. Support the author or tell us on GitHub which feature you want most.",
+    successSupportText:"🎉 Done! This tool is free and never uploads your images. If it helped, consider buying the author a milk tea to keep the toolbox growing.", successSupportLink:"☕ Support the author", pricingTitle:"Free vs Pro", pricingSub:"Core features are fully free. Pro is a convenience upgrade for frequent users, on its way.", freeTitle:"Free", freePrice:"¥0 · free forever", free1:"✅ Compress & crop (Xiaohongshu/Douyin/avatar)", free2:"✅ JPG / PNG / WebP conversion", free3:"✅ Text watermark", free4:"✅ Batch processing, download one by one", free5:"✅ No uploads, no sign-up, five languages", proTitle:"Pro", proPrice:"Test price ¥9.9/mo (~US$1.4) · ¥69/yr (~US$9.7)", pro1:"⭐ ZIP batch download (one free trial; Pro coming soon)", pro2:"⭐ More platform templates (coming soon)", pro3:"⭐ Logo / image watermark (coming soon)", pro4:"⭐ Batch target-size compression for many images (coming soon)", pro5:"⭐ Saved presets (coming soon)", proComing:"Pro is coming soon", proBtnGo:"Get Pro (test price ¥9.9/mo)", pricingNote:"ZIP packing can be tried once for free now; after the trial you can still download images one by one for free. Pro is still being built and validated — nothing is charged now. Final price is shown at checkout. Support the author or tell us on GitHub which feature you want most.",
     statusSkipped:"Skipped: {list}", notImage:"{name} (not an image)",
     statusAdded:"✅ Added {n} image(s). Next: check the goal below, then tap the big “Start processing” button.",
     statusClear:"Cleared. Next: choose the next batch — your settings are kept.",
@@ -364,6 +370,9 @@
     statusAllDone:"🎉 All done ({n} image(s))! Next: tap “Download all”, or download them one by one.",
     statusPartial:"Finished: {ok} of {n} succeeded. The ones that failed explain what to do next below — fix and reprocess.",
     statusDownloading:"Downloading {n} image(s) one by one… If the browser blocks it, allow multiple downloads, or download individually.",
+    statusZipDownloading:"🎁 Packing {n} image(s) into one ZIP download (your one free trial)… Packing happens on this device; nothing is uploaded.",
+    statusZipTrialUsed:"⭐ ZIP packing is a Pro feature (coming soon) and your free trial has been used. Downloading {n} image(s) one by one for free this time; if the browser blocks it, allow multiple downloads, or download individually.",
+    statusZipFailed:"ZIP packing did not work (your free trial was not used), so the {n} image(s) are downloading one by one for free. If the browser blocks it, allow multiple downloads for this site, or download individually.",
     errUnreadable:"This image won't open — the format may be unusual. Next: try a JPG or PNG instead.",
     errTooBig:"This image is huge (over 30 MB) and will be slow. Next: pick a smaller one, or wait patiently.",
     errExport:"This one didn't process. Next: switch format (try JPG) and tap “Reprocess”.",
@@ -447,7 +456,7 @@
     watermarkPosLabel:"透かしの位置", posBR:"右下", posBL:"左下", posTR:"右上", posTL:"左上", posCenter:"中央", opacityLabel:"透かしの透明度",
     step3Title:"<span class='step'>3</span> 処理して保存", processBtn:"▶ 処理を開始", processBtnN:"▶ 処理を開始（{n}枚）",
     downloadBtn:"⬇ すべて保存", downloadBtnN:"⬇ すべて保存（{n}枚）", rebatch:"次の分へ（クリアして選び直す）",
-    downloadHint:"注意：「すべて保存」は1枚ずつ保存します。ブラウザに止められたら複数保存を許可するか、1枚ずつ保存してください。",
+    downloadHint:"注意：複数枚処理できたら「すべて保存」を押すと、初回は無料体験としてZIPにまとめて1ファイルで保存します。その後はZIP保存はPro機能（近日公開）となり、無料で1枚ずつ保存に戻ります。ブラウザに止められたら複数保存を許可するか、1枚ずつ保存してください。ZIP化はこの端末のブラウザ内で行い、アップロードしません。1枚だけの場合はそのまま保存し、体験は消費されません。",
     emptyState:"👆 まだ画像がありません。ステップ1に戻って画像を選ぶと、ここに処理前後のサイズが出ます。",
     undoText:"画像を1枚外しました。", undoBtn:"元に戻す",
     faqTitle:"よくある質問",
@@ -467,7 +476,7 @@
     footerMain:"<strong>オレンジツールボックス</strong> · 画像はブラウザ内でのみ処理します。アップロードも収集もありません。",
     footerSub:"無料で使えます。投稿前に結果を確認してください。サイズのルールは各サービスの最新案内に従ってください。",
     footerBefore:"役に立ったら、よければ", footerSponsor:"作者を応援", footerOr:"または", footerPro:"Pro版を見る",
-    successSupportText:"🎉 できました！このツールは無料で、画像もアップロードしません。役に立ったら、作者にミルクティーをごちそうして応援してください。", successSupportLink:"☕ 作者を応援", pricingTitle:"無料版 vs Pro版", pricingSub:"核となる機能はすべて無料。Proは頻繁に使う人向けの便利アップグレードで、準備中です。", freeTitle:"無料版", freePrice:"¥0 · ずっと無料", free1:"✅ 圧縮・切り抜き（小紅書/抖音/アイコン）", free2:"✅ JPG / PNG / WebP 形式変換", free3:"✅ 文字透かし", free4:"✅ 一括処理、1枚ずつ保存", free5:"✅ アップロードなし、登録不要、5言語対応", proTitle:"Pro版", proPrice:"テスト価格 ¥9.9/月（約US$1.4）· ¥69/年（約US$9.7）", pro1:"⭐ ZIP一括保存（近日公開）", pro2:"⭐ プラットフォーム用テンプレート追加（近日公開）", pro3:"⭐ ロゴ / 画像透かし（近日公開）", pro4:"⭐ 一括の目標サイズ圧縮（近日公開）", pro5:"⭐ よく使う設定の保存（近日公開）", proComing:"Proは近日公開、お楽しみに", proBtnGo:"Proを始める（テスト価格 ¥9.9/月）", pricingNote:"Proは開発・検証中です。今クリックしても料金はかかりません。最終価格は支払いページで確認してください。作者を応援するか、GitHubで欲しい機能を教えてください。",
+    successSupportText:"🎉 できました！このツールは無料で、画像もアップロードしません。役に立ったら、作者にミルクティーをごちそうして応援してください。", successSupportLink:"☕ 作者を応援", pricingTitle:"無料版 vs Pro版", pricingSub:"核となる機能はすべて無料。Proは頻繁に使う人向けの便利アップグレードで、準備中です。", freeTitle:"無料版", freePrice:"¥0 · ずっと無料", free1:"✅ 圧縮・切り抜き（小紅書/抖音/アイコン）", free2:"✅ JPG / PNG / WebP 形式変換", free3:"✅ 文字透かし", free4:"✅ 一括処理、1枚ずつ保存", free5:"✅ アップロードなし、登録不要、5言語対応", proTitle:"Pro版", proPrice:"テスト価格 ¥9.9/月（約US$1.4）· ¥69/年（約US$9.7）", pro1:"⭐ ZIP一括保存（1回無料体験可、Proは近日公開）", pro2:"⭐ プラットフォーム用テンプレート追加（近日公開）", pro3:"⭐ ロゴ / 画像透かし（近日公開）", pro4:"⭐ 一括の目標サイズ圧縮（近日公開）", pro5:"⭐ よく使う設定の保存（近日公開）", proComing:"Proは近日公開、お楽しみに", proBtnGo:"Proを始める（テスト価格 ¥9.9/月）", pricingNote:"ZIP保存は今1回だけ無料で体験でき、体験後も1枚ずつ無料で保存できます。Proは開発・検証中です。今クリックしても料金はかかりません。最終価格は支払いページで確認してください。作者を応援するか、GitHubで欲しい機能を教えてください。",
     statusSkipped:"スキップしました：{list}", notImage:"{name}（画像ではありません）",
     statusAdded:"✅ {n}枚追加しました。次に、下の目的を確認して大きな「処理を開始」をタップしてください。",
     statusClear:"クリアしました。次に、次の分の画像を選んでください。設定は保持されています。",
@@ -478,6 +487,9 @@
     statusAllDone:"🎉 全部できました（{n}枚）！次に「すべて保存」をタップするか、1枚ずつ保存してください。",
     statusPartial:"終わりました：{n}枚中{ok}枚成功。失敗したものは下に次の手順を書いてあります。直して再処理してください。",
     statusDownloading:"{n}枚を1枚ずつ保存しています…ブラウザに止められたら複数保存を許可するか、1枚ずつ保存してください。",
+    statusZipDownloading:"🎁 {n}枚を1つのZIPにまとめて保存しています（無料体験はこの1回）…ZIP化はこの端末で行い、アップロードしません。",
+    statusZipTrialUsed:"⭐ ZIP保存はPro機能（近日公開）で、無料体験は使用済みです。今回は{n}枚を無料で1枚ずつ保存します。ブラウザに止められたら複数保存を許可するか、1枚ずつ保存してください。",
+    statusZipFailed:"ZIP化に失敗しました（無料体験は消費されていません）。{n}枚を無料で1枚ずつ保存します。ブラウザに止められたら複数保存を許可するか、1枚ずつ保存してください。",
     errUnreadable:"この画像は開けません。形式が特殊かもしれません。次に、JPGかPNGでお試しください。",
     errTooBig:"この画像は大きすぎます（30MB超）で時間がかかります。次に、小さい画像を選ぶか、気長にお待ちください。",
     errExport:"この1枚は処理できませんでした。次に、形式を変えて（JPGなど）「再処理」をタップしてください。",
@@ -561,7 +573,7 @@
     watermarkPosLabel:"Posición de la marca", posBR:"Abajo a la derecha", posBL:"Abajo a la izquierda", posTR:"Arriba a la derecha", posTL:"Arriba a la izquierda", posCenter:"Centro", opacityLabel:"Opacidad de la marca",
     step3Title:"<span class='step'>3</span> Procesar y descargar", processBtn:"▶ Empezar a procesar", processBtnN:"▶ Empezar a procesar ({n})",
     downloadBtn:"⬇ Descargar todo", downloadBtnN:"⬇ Descargar todo ({n})", rebatch:"Otro lote (limpiar y empezar)",
-    downloadHint:"Nota: «Descargar todo» baja los archivos uno a uno. Si el navegador lo bloquea, permite varias descargas en este sitio o descárgalos por separado.",
+    downloadHint:"Nota: con varias imágenes procesadas, «Descargar todo» las empaqueta en un solo ZIP como prueba gratuita única la primera vez. Después, el empaquetado ZIP es una función Pro (próximamente) y la descarga vuelve a ser una a una gratis: si el navegador lo bloquea, permite varias descargas en este sitio o descárgalas por separado. El empaquetado ocurre en tu navegador; no se sube nada. Una sola imagen procesada se descarga directamente y no consume la prueba.",
     emptyState:"👆 Aún no hay imágenes. Vuelve al paso 1 y elige algunas: aquí verás el antes y el después.",
     undoText:"Se quitó una imagen.", undoBtn:"Deshacer",
     faqTitle:"Preguntas frecuentes",
@@ -581,7 +593,7 @@
     footerMain:"<strong>Orange Toolbox</strong> · Las imágenes se procesan solo en tu navegador. Nada se sube ni se recopila.",
     footerSub:"Gratis. Revisa el resultado antes de publicar; las reglas de tamaño siguen la guía oficial de cada plataforma.",
     footerBefore:"Si esta herramienta te ayudó, puedes", footerSponsor:"apoyar al autor", footerOr:"o", footerPro:"ver la versión Pro",
-    successSupportText:"🎉 ¡Listo! Esta herramienta es gratis y nunca sube tus imágenes. Si te ayudó, invita al autor a un té con leche para que el proyecto siga.", successSupportLink:"☕ Apoyar al autor", pricingTitle:"Gratis vs Pro", pricingSub:"Las funciones principales son totalmente gratis. Pro es una mejora de comodidad para usuarios frecuentes, en camino.", freeTitle:"Gratis", freePrice:"¥0 · gratis para siempre", free1:"✅ Comprimir y recortar (Xiaohongshu/Douyin/avatar)", free2:"✅ Conversión JPG / PNG / WebP", free3:"✅ Marca de agua de texto", free4:"✅ Procesamiento por lotes, descarga individual", free5:"✅ Sin subidas, sin registro, cinco idiomas", proTitle:"Pro", proPrice:"Precio de prueba ¥9.9/mes (~US$1.4) · ¥69/año (~US$9.7)", pro1:"⭐ Descarga en ZIP (próximamente)", pro2:"⭐ Más plantillas de plataformas (próximamente)", pro3:"⭐ Marca de agua con logo/imagen (próximamente)", pro4:"⭐ Tamaño objetivo por lotes para muchas imágenes (próximamente)", pro5:"⭐ Ajustes guardados (próximamente)", proComing:"Pro llegará pronto", proBtnGo:"Obtener Pro (precio de prueba ¥9.9/mes)", pricingNote:"Pro aún se está construyendo y validando: ahora no se cobra nada. El precio final se muestra al pagar. Apoya al autor o cuéntanos en GitHub qué función quieres más.",
+    successSupportText:"🎉 ¡Listo! Esta herramienta es gratis y nunca sube tus imágenes. Si te ayudó, invita al autor a un té con leche para que el proyecto siga.", successSupportLink:"☕ Apoyar al autor", pricingTitle:"Gratis vs Pro", pricingSub:"Las funciones principales son totalmente gratis. Pro es una mejora de comodidad para usuarios frecuentes, en camino.", freeTitle:"Gratis", freePrice:"¥0 · gratis para siempre", free1:"✅ Comprimir y recortar (Xiaohongshu/Douyin/avatar)", free2:"✅ Conversión JPG / PNG / WebP", free3:"✅ Marca de agua de texto", free4:"✅ Procesamiento por lotes, descarga individual", free5:"✅ Sin subidas, sin registro, cinco idiomas", proTitle:"Pro", proPrice:"Precio de prueba ¥9.9/mes (~US$1.4) · ¥69/año (~US$9.7)", pro1:"⭐ Descarga en ZIP (una prueba gratis; Pro próximamente)", pro2:"⭐ Más plantillas de plataformas (próximamente)", pro3:"⭐ Marca de agua con logo/imagen (próximamente)", pro4:"⭐ Tamaño objetivo por lotes para muchas imágenes (próximamente)", pro5:"⭐ Ajustes guardados (próximamente)", proComing:"Pro llegará pronto", proBtnGo:"Obtener Pro (precio de prueba ¥9.9/mes)", pricingNote:"El empaquetado ZIP se puede probar una vez gratis ahora; tras la prueba seguirás pudiendo descargar las imágenes una a una gratis. Pro aún se está construyendo y validando: ahora no se cobra nada. El precio final se muestra al pagar. Apoya al autor o cuéntanos en GitHub qué función quieres más.",
     statusSkipped:"Omitido: {list}", notImage:"{name} (no es una imagen)",
     statusAdded:"✅ Se añadieron {n} imagen(es). Siguiente: revisa el objetivo de abajo y toca el botón grande «Empezar a procesar».",
     statusClear:"Limpio. Siguiente: elige el próximo lote; tus ajustes se conservan.",
@@ -592,6 +604,9 @@
     statusAllDone:"🎉 ¡Todo listo ({n} imagen(es))! Siguiente: toca «Descargar todo» o descárgalas una a una.",
     statusPartial:"Terminado: {ok} de {n} salieron bien. Las que fallaron explican abajo qué hacer; corrige y vuelve a procesar.",
     statusDownloading:"Descargando {n} imagen(es) una a una… Si el navegador lo bloquea, permite varias descargas o baja cada una por separado.",
+    statusZipDownloading:"🎁 Empaquetando {n} imagen(es) en un solo ZIP (tu prueba gratuita única)… Se hace en este dispositivo; no se sube nada.",
+    statusZipTrialUsed:"⭐ El empaquetado ZIP es una función Pro (próximamente) y ya usaste tu prueba gratuita. Esta vez las {n} imagen(es) se descargan una a una gratis; si el navegador lo bloquea, permite varias descargas o baja cada una por separado.",
+    statusZipFailed:"El empaquetado ZIP no funcionó (tu prueba gratuita no se consumió), así que las {n} imagen(es) se descargan una a una gratis. Si el navegador lo bloquea, permite varias descargas en este sitio o baja cada una por separado.",
     errUnreadable:"Esta imagen no se abre; el formato puede ser raro. Siguiente: prueba con un JPG o PNG.",
     errTooBig:"Esta imagen es enorme (más de 30 MB) y tardará. Siguiente: elige una más pequeña o espera con paciencia.",
     errExport:"Esta no se pudo procesar. Siguiente: cambia el formato (prueba JPG) y toca «Reprocesar».",
@@ -784,8 +799,125 @@
     }
     return step();
   }
+
+  /* ZIP_STORE_START：纯前端 ZIP 生成（store 不压缩、无外部库、不上传），可被脚本抽取单测。
+     entries: [{name, data:Uint8Array}] -> Uint8Array（完整 .zip 字节） */
+  var CRC32_TABLE = null;
+  function crc32(bytes) {
+    if (!CRC32_TABLE) {
+      CRC32_TABLE = [];
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC32_TABLE[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) {
+      crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function utf8Encode(str) {
+    if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(str);
+    var utf8 = unescape(encodeURIComponent(str));
+    var out = new Uint8Array(utf8.length);
+    for (var i = 0; i < utf8.length; i++) out[i] = utf8.charCodeAt(i) & 0xFF;
+    return out;
+  }
+  function dosDateTime(date) {
+    var year = Math.min(2107, Math.max(1980, date.getFullYear()));
+    return {
+      time: ((date.getHours() & 0x1F) << 11) | ((date.getMinutes() & 0x3F) << 5) | ((Math.floor(date.getSeconds() / 2)) & 0x1F),
+      date: (((year - 1980) & 0x7F) << 9) | (((date.getMonth() + 1) & 0x0F) << 5) | (date.getDate() & 0x1F)
+    };
+  }
+  // ZIP 内重名时自动加 -2、-3…，避免解压时互相覆盖；只保留文件名部分，防路径穿越
+  function dedupeZipEntryNames(names) {
+    var seen = {};
+    return names.map(function (name) {
+      var clean = String(name || "image").replace(/\\/g, "/").split("/").pop() || "image";
+      if (!seen[clean]) { seen[clean] = true; return clean; }
+      var dot = clean.lastIndexOf(".");
+      var stem = dot > 0 ? clean.slice(0, dot) : clean;
+      var ext = dot > 0 ? clean.slice(dot) : "";
+      var i = 2, candidate = stem + "-" + i + ext;
+      while (seen[candidate]) { i++; candidate = stem + "-" + i + ext; }
+      seen[candidate] = true;
+      return candidate;
+    });
+  }
+  function buildZipStore(entries, date) {
+    if (!entries || !entries.length) throw new Error("zip-empty");
+    if (entries.length > 65535) throw new Error("zip-too-many");
+    var dt = dosDateTime(date || new Date());
+    var names = dedupeZipEntryNames(entries.map(function (e) { return e.name; }));
+    var prepared = entries.map(function (entry, i) {
+      var data = entry.data instanceof Uint8Array ? entry.data : new Uint8Array(entry.data);
+      if (data.length > 0xFFFFFFFF) throw new Error("zip-too-large");
+      var nameBytes = utf8Encode(names[i]);
+      if (nameBytes.length > 0xFFFF) throw new Error("zip-name-too-long");
+      return { nameBytes: nameBytes, data: data, crc: crc32(data), offset: 0 };
+    });
+    var total = 22; // 结尾记录 EOCD
+    prepared.forEach(function (e) { total += 30 + e.nameBytes.length + e.data.length + 46 + e.nameBytes.length; });
+    if (total > 0xFFFFFFFF) throw new Error("zip-too-large");
+    var out = new Uint8Array(total);
+    var view = new DataView(out.buffer);
+    var offset = 0;
+    prepared.forEach(function (e) {
+      e.offset = offset;
+      view.setUint32(offset, 0x04034B50, true);      // 本地文件头签名 PK\x03\x04
+      view.setUint16(offset + 4, 20, true);          // 解压所需版本
+      view.setUint16(offset + 6, 0x0800, true);      // 标志：文件名 UTF-8
+      view.setUint16(offset + 8, 0, true);           // 压缩方式 0 = store 不压缩
+      view.setUint16(offset + 10, dt.time, true);
+      view.setUint16(offset + 12, dt.date, true);
+      view.setUint32(offset + 14, e.crc, true);
+      view.setUint32(offset + 18, e.data.length, true); // 压缩后大小（store 与原大小相同）
+      view.setUint32(offset + 22, e.data.length, true); // 原始大小
+      view.setUint16(offset + 26, e.nameBytes.length, true);
+      view.setUint16(offset + 28, 0, true);          // 扩展字段长度
+      out.set(e.nameBytes, offset + 30);
+      out.set(e.data, offset + 30 + e.nameBytes.length);
+      offset += 30 + e.nameBytes.length + e.data.length;
+    });
+    var centralStart = offset;
+    prepared.forEach(function (e) {
+      view.setUint32(offset, 0x02014B50, true);      // 中央目录签名 PK\x01\x02
+      view.setUint16(offset + 4, 20, true);          // 制作版本
+      view.setUint16(offset + 6, 20, true);          // 解压所需版本
+      view.setUint16(offset + 8, 0x0800, true);      // 标志：文件名 UTF-8
+      view.setUint16(offset + 10, 0, true);          // store
+      view.setUint16(offset + 12, dt.time, true);
+      view.setUint16(offset + 14, dt.date, true);
+      view.setUint32(offset + 16, e.crc, true);
+      view.setUint32(offset + 20, e.data.length, true);
+      view.setUint32(offset + 24, e.data.length, true);
+      view.setUint16(offset + 28, e.nameBytes.length, true);
+      view.setUint16(offset + 30, 0, true);          // 扩展字段
+      view.setUint16(offset + 32, 0, true);          // 注释
+      view.setUint16(offset + 34, 0, true);          // 起始磁盘
+      view.setUint16(offset + 36, 0, true);          // 内部属性
+      view.setUint32(offset + 38, 0, true);          // 外部属性
+      view.setUint32(offset + 42, e.offset, true);   // 本地文件头偏移
+      out.set(e.nameBytes, offset + 46);
+      offset += 46 + e.nameBytes.length;
+    });
+    view.setUint32(offset, 0x06054B50, true);        // 结尾记录签名 PK\x05\x06
+    view.setUint16(offset + 4, 0, true);
+    view.setUint16(offset + 6, 0, true);
+    view.setUint16(offset + 8, prepared.length, true);
+    view.setUint16(offset + 10, prepared.length, true);
+    view.setUint32(offset + 12, offset - centralStart, true); // 中央目录大小
+    view.setUint32(offset + 16, centralStart, true);          // 中央目录偏移
+    view.setUint16(offset + 20, 0, true);                     // 注释长度
+    return out;
+  }
+  /* ZIP_STORE_END */
+
   if (typeof window !== "undefined") {
-    window.__orangeToolboxTest = { orientedSize: orientedSize, fitRects: fitRects, buildDownloadName: buildDownloadName, findQualityForTarget: findQualityForTarget };
+    window.__orangeToolboxTest = { orientedSize: orientedSize, fitRects: fitRects, buildDownloadName: buildDownloadName, findQualityForTarget: findQualityForTarget, crc32: crc32, dedupeZipEntryNames: dedupeZipEntryNames, buildZipStore: buildZipStore };
   }
 
   // 检测浏览器是否支持导出 WebP
@@ -1278,19 +1410,90 @@
     });
   }
 
-  function downloadAll() {
-    var done = items.filter(function (it) { return !!it.processed; });
-    if (!done.length) return;
-    setStatusKey("statusDownloading", { n: done.length });
+  /* ---------- 下载全部：多张时 ZIP 打包免费体验一次，之后逐张免费下载 ---------- */
+  var ZIP_TRIAL_KEY = "orangeToolbox.zipTrialUsed.v1";
+  var zipTrialUsedInMemory = false; // localStorage 不可用（隐私模式等）时至少本页内只体验一次
+  var zipPacking = false;
+  function hasUsedZipTrial() {
+    if (zipTrialUsedInMemory) return true;
+    try { return window.localStorage.getItem(ZIP_TRIAL_KEY) === "1"; }
+    catch (e) { return false; }
+  }
+  function markZipTrialUsed() {
+    zipTrialUsedInMemory = true;
+    try { window.localStorage.setItem(ZIP_TRIAL_KEY, "1"); } catch (e) { /* 存不下时靠内存标记 */ }
+  }
+  function triggerDownload(url, name) {
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  function downloadOneByOne(done) {
     done.forEach(function (item, i) {
       setTimeout(function () {
-        var a = document.createElement("a");
-        a.href = item.processed.url;
-        a.download = buildDownloadName(item.file.name, item.processed.presetName, item.processed.width, item.processed.height, item.processed.ext, item.processed.targetKB);
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        triggerDownload(item.processed.url,
+          buildDownloadName(item.file.name, item.processed.presetName, item.processed.width, item.processed.height, item.processed.ext, item.processed.targetKB));
       }, i * 450);
+    });
+  }
+  function blobToBytes(blob) {
+    if (blob.arrayBuffer) {
+      return blob.arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+    }
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(new Uint8Array(reader.result)); };
+      reader.onerror = function () { reject(reader.error || new Error("read-failed")); };
+      reader.readAsArrayBuffer(blob);
+    });
+  }
+  function zipDownloadName() {
+    var d = new Date();
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    return "orange-toolbox-images-" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
+      "-" + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + ".zip";
+  }
+  function downloadAll() {
+    var done = items.filter(function (it) { return !!it.processed; });
+    if (!done.length || zipPacking) return;
+    if (done.length === 1) { // 只处理好 1 张：直接下载，不消耗 ZIP 免费体验
+      setStatusKey("statusDownloading", { n: 1 });
+      downloadOneByOne(done);
+      return;
+    }
+    if (hasUsedZipTrial()) { // 体验已用过：提示 Pro 即将推出，回退逐张免费下载
+      setStatusKey("statusZipTrialUsed", { n: done.length }, "warn");
+      downloadOneByOne(done);
+      return;
+    }
+    // 首次多张下载：本机打包成一个 ZIP（store 方式，不上传），成功后才记为已体验
+    zipPacking = true;
+    els.downloadAllBtn.disabled = true;
+    els.mobileDownloadBtn.disabled = true;
+    setStatusKey("statusZipDownloading", { n: done.length }, "ok");
+    Promise.all(done.map(function (item) {
+      return blobToBytes(item.processed.blob).then(function (data) {
+        return {
+          name: buildDownloadName(item.file.name, item.processed.presetName, item.processed.width, item.processed.height, item.processed.ext, item.processed.targetKB),
+          data: data
+        };
+      });
+    })).then(function (entries) {
+      var zipBytes = buildZipStore(entries, new Date());
+      var zipUrl = URL.createObjectURL(new Blob([zipBytes], { type: "application/zip" }));
+      triggerDownload(zipUrl, zipDownloadName());
+      markZipTrialUsed();
+      setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 60000);
+    }).catch(function () {
+      // 打包失败不消耗体验，改回逐张免费下载，用户不白等
+      setStatusKey("statusZipFailed", { n: done.length }, "warn");
+      downloadOneByOne(done);
+    }).then(function () {
+      zipPacking = false;
+      render();
     });
   }
 
